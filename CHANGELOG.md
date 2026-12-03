@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0
+
+- Sync with the production API (142 operations, 976 schemas). New, all additive:
+  - `DashaRequestV2.BoundaryPrecision` (`v2_vedic_dasha`, `v2_vedic_dasha_insights`): `date`
+    (calendar-date boundaries, the default) or `datetime` (exact boundary instants, returned
+    as `start_datetime`/`end_datetime` in UTC; needs `dasha_mode=classical`). Constants
+    `api.BoundaryPrecisionDate` and `api.BoundaryPrecisionDatetime`.
+  - `api.EphemerisInfo`, the ephemeris that computed a response, in `meta.ephemeris` of the
+    western transit insights, search, timeline and timeline index responses, and in
+    `metadata.ephemeris` of the vedic chart, vargas and dasha responses (and their parts in
+    `v2_vedic_calculate`).
+- Generator: an enum value that would become a name declared in `api/doc.go` (`Date`,
+  `DateFormat`, `UUID`, `Email`, `File`) now gets constants prefixed with its field or schema
+  name instead of a clashing constant. No existing constant changes name.
+
 ## 0.1.0
 
 - First release of the Go SDK, `github.com/GabrielRw/freeastroapi-go-sdk` (package `freeastro`).
