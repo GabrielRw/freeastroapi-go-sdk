@@ -22,7 +22,7 @@
 package freeastro
 
 // Version is the SDK version, sent in the User-Agent header as freeastroapi-go/<Version>.
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 // OperationInfo describes one API operation and the Client method that calls it.
 type OperationInfo struct {
