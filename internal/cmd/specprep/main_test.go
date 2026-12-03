@@ -76,6 +76,54 @@ func TestPrepare(t *testing.T) {
 	}
 }
 
+func TestReserveEnumNames(t *testing.T) {
+	in := `{
+	  "components": {"schemas": {
+	    "DashaRequest": {
+	      "type": "object",
+	      "properties": {
+	        "boundary_precision": {"type": "string", "enum": ["date", "datetime"], "default": "date"},
+	        "nullable_kind": {"anyOf": [{"type": "string", "enum": ["file", "url"]}, {"type": "null"}]},
+	        "named": {"type": "string", "enum": ["date"], "x-enum-varnames": ["Custom"]},
+	        "house_system": {"type": "string", "enum": ["placidus", "whole_sign"]},
+	        "level": {"type": "integer", "enum": [1, 2]}
+	      },
+	      "example": {"boundary_precision": "date"}
+	    },
+	    "Format": {"type": "string", "enum": ["uuid", "e-mail"]}
+	  }}
+	}`
+	var doc any
+	if err := json.Unmarshal([]byte(in), &doc); err != nil {
+		t.Fatal(err)
+	}
+	var s stats
+	reserveEnumNames(doc, "", &s)
+	schemas := doc.(map[string]any)["components"].(map[string]any)["schemas"].(map[string]any)
+	props := schemas["DashaRequest"].(map[string]any)["properties"].(map[string]any)
+	names := func(schema any) any { return schema.(map[string]any)["x-enum-varnames"] }
+	if got := names(props["boundary_precision"]); !reflect.DeepEqual(got, []any{"BoundaryPrecisionDate", "BoundaryPrecisionDatetime"}) {
+		t.Errorf("boundary_precision: %v", got)
+	}
+	if got := names(props["nullable_kind"].(map[string]any)["anyOf"].([]any)[0]); !reflect.DeepEqual(got, []any{"NullableKindFile", "NullableKindUrl"}) {
+		t.Errorf("nullable_kind: %v", got)
+	}
+	if got := names(schemas["Format"]); !reflect.DeepEqual(got, []any{"FormatUuid", "FormatEMail"}) {
+		t.Errorf("Format: %v", got)
+	}
+	if got := names(props["named"]); !reflect.DeepEqual(got, []any{"Custom"}) {
+		t.Errorf("existing x-enum-varnames replaced: %v", got)
+	}
+	for _, name := range []string{"house_system", "level"} {
+		if got := names(props[name]); got != nil {
+			t.Errorf("%s renamed without a clash: %v", name, got)
+		}
+	}
+	if s.enums != 3 {
+		t.Errorf("stats %+v", s)
+	}
+}
+
 func TestJSONType(t *testing.T) {
 	for v, want := range map[any]string{"s": "string", true: "boolean", json.Number("2"): "integer", json.Number("0.5"): "number"} {
 		if got := jsonType(v); got != want {
