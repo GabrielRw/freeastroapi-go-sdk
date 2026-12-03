@@ -1431,6 +1431,24 @@ func (e DashaMetadataDashaMode) Valid() bool {
 	}
 }
 
+// Defines values for DashaRequestV2BoundaryPrecision.
+const (
+	BoundaryPrecisionDate     DashaRequestV2BoundaryPrecision = "date"
+	BoundaryPrecisionDatetime DashaRequestV2BoundaryPrecision = "datetime"
+)
+
+// Valid indicates whether the value is a known member of the DashaRequestV2BoundaryPrecision enum.
+func (e DashaRequestV2BoundaryPrecision) Valid() bool {
+	switch e {
+	case BoundaryPrecisionDate:
+		return true
+	case BoundaryPrecisionDatetime:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DashaRequestV2DashaMode.
 const (
 	DashaRequestV2DashaModeAstrosage DashaRequestV2DashaMode = "astrosage"
@@ -12185,10 +12203,13 @@ type ChartHouse struct {
 type ChartMetadata struct {
 	Ayanamsha       string `json:"ayanamsha"`
 	EndpointVersion string `json:"endpoint_version"`
-	HouseSystem     string `json:"house_system"`
-	NodeType        string `json:"node_type"`
-	RulesetVersion  string `json:"ruleset_version"`
-	TimezoneUsed    string `json:"timezone_used"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris      *EphemerisInfo `json:"ephemeris,omitempty"`
+	HouseSystem    string         `json:"house_system"`
+	NodeType       string         `json:"node_type"`
+	RulesetVersion string         `json:"ruleset_version"`
+	TimezoneUsed   string         `json:"timezone_used"`
 }
 
 // ChartPayload defines model for ChartPayload.
@@ -13210,30 +13231,32 @@ type DailyVedicHoroscopeV2Response struct {
 
 // DashaActivePeriod defines model for DashaActivePeriod.
 type DashaActivePeriod struct {
-	DurationYears    float64  `json:"duration_years"`
-	ElapsedDays      int      `json:"elapsed_days"`
-	ElapsedYears     float64  `json:"elapsed_years"`
-	End              string   `json:"end"`
-	Level            string   `json:"level"`
-	Lord             string   `json:"lord"`
-	Path             []string `json:"path"`
-	ProgressFraction float64  `json:"progress_fraction"`
-	RemainingDays    int      `json:"remaining_days"`
-	RemainingYears   float64  `json:"remaining_years"`
-	Start            string   `json:"start"`
+	DurationYears        float64                `json:"duration_years"`
+	ElapsedDays          int                    `json:"elapsed_days"`
+	ElapsedYears         float64                `json:"elapsed_years"`
+	End                  string                 `json:"end"`
+	Level                string                 `json:"level"`
+	Lord                 string                 `json:"lord"`
+	Path                 []string               `json:"path"`
+	ProgressFraction     float64                `json:"progress_fraction"`
+	RemainingDays        int                    `json:"remaining_days"`
+	RemainingYears       float64                `json:"remaining_years"`
+	Start                string                 `json:"start"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 // DashaBalance defines model for DashaBalance.
 type DashaBalance struct {
-	ActualStart       string  `json:"actual_start"`
-	BirthDate         string  `json:"birth_date"`
-	ElapsedFraction   float64 `json:"elapsed_fraction"`
-	ElapsedYears      float64 `json:"elapsed_years"`
-	End               string  `json:"end"`
-	FullDurationYears float64 `json:"full_duration_years"`
-	Lord              string  `json:"lord"`
-	RemainingFraction float64 `json:"remaining_fraction"`
-	RemainingYears    float64 `json:"remaining_years"`
+	ActualStart          string                 `json:"actual_start"`
+	BirthDate            string                 `json:"birth_date"`
+	ElapsedFraction      float64                `json:"elapsed_fraction"`
+	ElapsedYears         float64                `json:"elapsed_years"`
+	End                  string                 `json:"end"`
+	FullDurationYears    float64                `json:"full_duration_years"`
+	Lord                 string                 `json:"lord"`
+	RemainingFraction    float64                `json:"remaining_fraction"`
+	RemainingYears       float64                `json:"remaining_years"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 // DashaMetadata defines model for DashaMetadata.
@@ -13241,13 +13264,17 @@ type DashaMetadata struct {
 	Ayanamsha       string                 `json:"ayanamsha"`
 	DashaMode       DashaMetadataDashaMode `json:"dasha_mode"`
 	EndpointVersion string                 `json:"endpoint_version"`
-	HouseSystem     string                 `json:"house_system"`
-	LevelsRequested int                    `json:"levels_requested"`
-	NodeType        string                 `json:"node_type"`
-	ReferenceDate   string                 `json:"reference_date"`
-	RulesetVersion  string                 `json:"ruleset_version"`
-	System          string                 `json:"system"`
-	TimezoneUsed    string                 `json:"timezone_used"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris            *EphemerisInfo         `json:"ephemeris,omitempty"`
+	HouseSystem          string                 `json:"house_system"`
+	LevelsRequested      int                    `json:"levels_requested"`
+	NodeType             string                 `json:"node_type"`
+	ReferenceDate        string                 `json:"reference_date"`
+	RulesetVersion       string                 `json:"ruleset_version"`
+	System               string                 `json:"system"`
+	TimezoneUsed         string                 `json:"timezone_used"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
 // DashaMetadataDashaMode defines model for DashaMetadata.DashaMode.
@@ -13303,6 +13330,9 @@ type DashaRequestV2 struct {
 	// Ayanamsha Ayanamsha
 	Ayanamsha *string `json:"ayanamsha,omitempty"`
 
+	// BoundaryPrecision date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+	BoundaryPrecision *DashaRequestV2BoundaryPrecision `json:"boundary_precision,omitempty"`
+
 	// City City name (optional)
 	City *string `json:"city,omitempty"`
 
@@ -13348,6 +13378,9 @@ type DashaRequestV2 struct {
 	// Year Astronomical year of birth (0-2399; 0 = 1 BCE)
 	Year int `json:"year"`
 }
+
+// DashaRequestV2BoundaryPrecision date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+type DashaRequestV2BoundaryPrecision string
 
 // DashaRequestV2DashaMode Vimshottari dasha calculation profile. Use astrosage only when exact AstroSage compatibility is required.
 type DashaRequestV2DashaMode string
@@ -13627,6 +13660,14 @@ type EphemerisGridCell struct {
 	Station              bool                   `json:"station"`
 	Text                 string                 `json:"text"`
 	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// EphemerisInfo Ephemeris engine that computed a response (calculation provenance).
+type EphemerisInfo struct {
+	Data     *string `json:"data,omitempty"`
+	Name     string  `json:"name"`
+	Provider string  `json:"provider"`
+	Version  string  `json:"version"`
 }
 
 // EphemerisMeta defines model for EphemerisMeta.
@@ -14424,17 +14465,21 @@ type ExperimentalDisplaySettings struct {
 
 // ExperimentalNatalChartRequest defines model for ExperimentalNatalChartRequest.
 type ExperimentalNatalChartRequest struct {
-	Ceres               *bool                            `json:"ceres,omitempty"`
-	ChartConfig         *ExperimentalChartConfigSettings `json:"chart_config,omitempty"`
-	Chiron              *bool                            `json:"chiron,omitempty"`
-	ChironInvisibleDoor *bool                            `json:"chiron_invisible_door,omitempty"`
-	ChironVisibleDoor   *bool                            `json:"chiron_visible_door,omitempty"`
-	City                *string                          `json:"city,omitempty"`
-	CustomCSS           *string                          `json:"custom_css,omitempty"`
-	CustomTheme         *ExperimentalThemeSettings       `json:"custom_theme,omitempty"`
-	Day                 int                              `json:"day"`
-	DeclinationOrb      *float64                         `json:"declination_orb,omitempty"`
-	DisplaySettings     *ExperimentalDisplaySettings     `json:"display_settings,omitempty"`
+	Ceres       *bool                            `json:"ceres,omitempty"`
+	ChartConfig *ExperimentalChartConfigSettings `json:"chart_config,omitempty"`
+	Chiron      *bool                            `json:"chiron,omitempty"`
+
+	// ChironInvisibleDoor Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+	ChironInvisibleDoor *bool `json:"chiron_invisible_door,omitempty"`
+
+	// ChironVisibleDoor Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+	ChironVisibleDoor *bool                        `json:"chiron_visible_door,omitempty"`
+	City              *string                      `json:"city,omitempty"`
+	CustomCSS         *string                      `json:"custom_css,omitempty"`
+	CustomTheme       *ExperimentalThemeSettings   `json:"custom_theme,omitempty"`
+	Day               int                          `json:"day"`
+	DeclinationOrb    *float64                     `json:"declination_orb,omitempty"`
+	DisplaySettings   *ExperimentalDisplaySettings `json:"display_settings,omitempty"`
 
 	// DominantsMethod Opt in to detailed planet dominance scores, weighted elements, and a signature sign. Omit this field to keep the default response unchanged.
 	DominantsMethod *ExperimentalNatalChartRequestDominantsMethod `json:"dominants_method,omitempty"`
@@ -14453,25 +14498,27 @@ type ExperimentalNatalChartRequest struct {
 	IncludeDeclinationAspects *bool                                   `json:"include_declination_aspects,omitempty"`
 	IncludeDignity            *bool                                   `json:"include_dignity,omitempty"`
 	IncludeDominants          *bool                                   `json:"include_dominants,omitempty"`
-	IncludeFeatures           *[]string                               `json:"include_features,omitempty"`
-	IncludeFixedStars         *bool                                   `json:"include_fixed_stars,omitempty"`
-	IncludeMinorAspects       *bool                                   `json:"include_minor_aspects,omitempty"`
-	IncludeRulers             *bool                                   `json:"include_rulers,omitempty"`
-	IncludeSpeed              *bool                                   `json:"include_speed,omitempty"`
-	IncludeStelliums          *bool                                   `json:"include_stelliums,omitempty"`
-	IncludeTables             *bool                                   `json:"include_tables,omitempty"`
-	IncludeTablesSvg          *bool                                   `json:"include_tables_svg,omitempty"`
-	Interpretation            *InterpretationSettings                 `json:"interpretation,omitempty"`
-	Juno                      *bool                                   `json:"juno,omitempty"`
-	Lang                      *string                                 `json:"lang,omitempty"`
-	Lat                       *float64                                `json:"lat,omitempty"`
-	Lilith                    *bool                                   `json:"lilith,omitempty"`
-	Lng                       *float64                                `json:"lng,omitempty"`
-	MeanLilith                *bool                                   `json:"mean_lilith,omitempty"`
-	MeanNode                  *bool                                   `json:"mean_node,omitempty"`
-	Minute                    *int                                    `json:"minute,omitempty"`
-	Month                     int                                     `json:"month"`
-	Name                      *string                                 `json:"name,omitempty"`
+
+	// IncludeFeatures Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
+	IncludeFeatures     *[]string               `json:"include_features,omitempty"`
+	IncludeFixedStars   *bool                   `json:"include_fixed_stars,omitempty"`
+	IncludeMinorAspects *bool                   `json:"include_minor_aspects,omitempty"`
+	IncludeRulers       *bool                   `json:"include_rulers,omitempty"`
+	IncludeSpeed        *bool                   `json:"include_speed,omitempty"`
+	IncludeStelliums    *bool                   `json:"include_stelliums,omitempty"`
+	IncludeTables       *bool                   `json:"include_tables,omitempty"`
+	IncludeTablesSvg    *bool                   `json:"include_tables_svg,omitempty"`
+	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
+	Juno                *bool                   `json:"juno,omitempty"`
+	Lang                *string                 `json:"lang,omitempty"`
+	Lat                 *float64                `json:"lat,omitempty"`
+	Lilith              *bool                   `json:"lilith,omitempty"`
+	Lng                 *float64                `json:"lng,omitempty"`
+	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
+	MeanNode            *bool                   `json:"mean_node,omitempty"`
+	Minute              *int                    `json:"minute,omitempty"`
+	Month               int                     `json:"month"`
+	Name                *string                 `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings                     `json:"orb_settings,omitempty"`
@@ -17908,14 +17955,18 @@ type NatalCalculateTablesPositionsPointRow struct {
 
 // NatalChartRequest defines model for NatalChartRequest.
 type NatalChartRequest struct {
-	Ceres               *bool    `json:"ceres,omitempty"`
-	Chiron              *bool    `json:"chiron,omitempty"`
-	ChironInvisibleDoor *bool    `json:"chiron_invisible_door,omitempty"`
-	ChironVisibleDoor   *bool    `json:"chiron_visible_door,omitempty"`
-	City                *string  `json:"city,omitempty"`
-	CustomCSS           *string  `json:"custom_css,omitempty"`
-	Day                 int      `json:"day"`
-	DeclinationOrb      *float64 `json:"declination_orb,omitempty"`
+	Ceres  *bool `json:"ceres,omitempty"`
+	Chiron *bool `json:"chiron,omitempty"`
+
+	// ChironInvisibleDoor Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+	ChironInvisibleDoor *bool `json:"chiron_invisible_door,omitempty"`
+
+	// ChironVisibleDoor Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+	ChironVisibleDoor *bool    `json:"chiron_visible_door,omitempty"`
+	City              *string  `json:"city,omitempty"`
+	CustomCSS         *string  `json:"custom_css,omitempty"`
+	Day               int      `json:"day"`
+	DeclinationOrb    *float64 `json:"declination_orb,omitempty"`
 
 	// DominantsMethod Opt in to detailed planet dominance scores, weighted elements, and a signature sign. Omit this field to keep the default response unchanged.
 	DominantsMethod *NatalChartRequestDominantsMethod `json:"dominants_method,omitempty"`
@@ -17934,24 +17985,26 @@ type NatalChartRequest struct {
 	IncludeDeclinationAspects *bool                       `json:"include_declination_aspects,omitempty"`
 	IncludeDignity            *bool                       `json:"include_dignity,omitempty"`
 	IncludeDominants          *bool                       `json:"include_dominants,omitempty"`
-	IncludeFeatures           *[]string                   `json:"include_features,omitempty"`
-	IncludeFixedStars         *bool                       `json:"include_fixed_stars,omitempty"`
-	IncludeMinorAspects       *bool                       `json:"include_minor_aspects,omitempty"`
-	IncludeRulers             *bool                       `json:"include_rulers,omitempty"`
-	IncludeSpeed              *bool                       `json:"include_speed,omitempty"`
-	IncludeStelliums          *bool                       `json:"include_stelliums,omitempty"`
-	IncludeTables             *bool                       `json:"include_tables,omitempty"`
-	Interpretation            *InterpretationSettings     `json:"interpretation,omitempty"`
-	Juno                      *bool                       `json:"juno,omitempty"`
-	Lang                      *string                     `json:"lang,omitempty"`
-	Lat                       *float64                    `json:"lat,omitempty"`
-	Lilith                    *bool                       `json:"lilith,omitempty"`
-	Lng                       *float64                    `json:"lng,omitempty"`
-	MeanLilith                *bool                       `json:"mean_lilith,omitempty"`
-	MeanNode                  *bool                       `json:"mean_node,omitempty"`
-	Minute                    *int                        `json:"minute,omitempty"`
-	Month                     int                         `json:"month"`
-	Name                      *string                     `json:"name,omitempty"`
+
+	// IncludeFeatures Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
+	IncludeFeatures     *[]string               `json:"include_features,omitempty"`
+	IncludeFixedStars   *bool                   `json:"include_fixed_stars,omitempty"`
+	IncludeMinorAspects *bool                   `json:"include_minor_aspects,omitempty"`
+	IncludeRulers       *bool                   `json:"include_rulers,omitempty"`
+	IncludeSpeed        *bool                   `json:"include_speed,omitempty"`
+	IncludeStelliums    *bool                   `json:"include_stelliums,omitempty"`
+	IncludeTables       *bool                   `json:"include_tables,omitempty"`
+	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
+	Juno                *bool                   `json:"juno,omitempty"`
+	Lang                *string                 `json:"lang,omitempty"`
+	Lat                 *float64                `json:"lat,omitempty"`
+	Lilith              *bool                   `json:"lilith,omitempty"`
+	Lng                 *float64                `json:"lng,omitempty"`
+	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
+	MeanNode            *bool                   `json:"mean_node,omitempty"`
+	Minute              *int                    `json:"minute,omitempty"`
+	Month               int                     `json:"month"`
+	Name                *string                 `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings           `json:"orb_settings,omitempty"`
@@ -18164,14 +18217,18 @@ type NatalInsightsMetaStelliumPolicy string
 
 // NatalInsightsRequest defines model for NatalInsightsRequest.
 type NatalInsightsRequest struct {
-	Ceres               *bool    `json:"ceres,omitempty"`
-	Chiron              *bool    `json:"chiron,omitempty"`
-	ChironInvisibleDoor *bool    `json:"chiron_invisible_door,omitempty"`
-	ChironVisibleDoor   *bool    `json:"chiron_visible_door,omitempty"`
-	City                *string  `json:"city,omitempty"`
-	CustomCSS           *string  `json:"custom_css,omitempty"`
-	Day                 int      `json:"day"`
-	DeclinationOrb      *float64 `json:"declination_orb,omitempty"`
+	Ceres  *bool `json:"ceres,omitempty"`
+	Chiron *bool `json:"chiron,omitempty"`
+
+	// ChironInvisibleDoor Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+	ChironInvisibleDoor *bool `json:"chiron_invisible_door,omitempty"`
+
+	// ChironVisibleDoor Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+	ChironVisibleDoor *bool    `json:"chiron_visible_door,omitempty"`
+	City              *string  `json:"city,omitempty"`
+	CustomCSS         *string  `json:"custom_css,omitempty"`
+	Day               int      `json:"day"`
+	DeclinationOrb    *float64 `json:"declination_orb,omitempty"`
 
 	// DominantsMethod Opt in to detailed planet dominance scores, weighted elements, and a signature sign. Omit this field to keep the default response unchanged.
 	DominantsMethod *NatalInsightsRequestDominantsMethod `json:"dominants_method,omitempty"`
@@ -18194,13 +18251,15 @@ type NatalInsightsRequest struct {
 	IncludeDignity            *bool `json:"include_dignity,omitempty"`
 
 	// IncludeDispositorFacts Include direct, final, and mutual-reception dispositor facts. Set false to omit those facts while preserving dispositor_tree.
-	IncludeDispositorFacts *bool     `json:"include_dispositor_facts,omitempty"`
-	IncludeDominants       *bool     `json:"include_dominants,omitempty"`
-	IncludeFeatures        *[]string `json:"include_features,omitempty"`
-	IncludeFixedStars      *bool     `json:"include_fixed_stars,omitempty"`
-	IncludeMinorAspects    *bool     `json:"include_minor_aspects,omitempty"`
-	IncludeRulers          *bool     `json:"include_rulers,omitempty"`
-	IncludeSpeed           *bool     `json:"include_speed,omitempty"`
+	IncludeDispositorFacts *bool `json:"include_dispositor_facts,omitempty"`
+	IncludeDominants       *bool `json:"include_dominants,omitempty"`
+
+	// IncludeFeatures Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
+	IncludeFeatures     *[]string `json:"include_features,omitempty"`
+	IncludeFixedStars   *bool     `json:"include_fixed_stars,omitempty"`
+	IncludeMinorAspects *bool     `json:"include_minor_aspects,omitempty"`
+	IncludeRulers       *bool     `json:"include_rulers,omitempty"`
+	IncludeSpeed        *bool     `json:"include_speed,omitempty"`
 
 	// IncludeStelliumFacts Include facts whose kind is 'stellium'. Set false to hide stelliums while retaining planet-concentration facts.
 	IncludeStelliumFacts *bool                   `json:"include_stellium_facts,omitempty"`
@@ -21562,16 +21621,19 @@ type TransitInsightImportance struct {
 
 // TransitInsightMeta defines model for TransitInsightMeta.
 type TransitInsightMeta struct {
-	DetectorVersion    string  `json:"detector_version"`
-	Endpoint           *string `json:"endpoint,omitempty"`
-	GeneratedAt        string  `json:"generated_at"`
-	GeneratedFactCount int     `json:"generated_fact_count"`
-	IncludeHouses      bool    `json:"include_houses"`
-	Mode               string  `json:"mode"`
-	RangeEnd           string  `json:"range_end"`
-	RangeStart         string  `json:"range_start"`
-	TimeKnown          bool    `json:"time_known"`
-	TimelinePassCount  int     `json:"timeline_pass_count"`
+	DetectorVersion string  `json:"detector_version"`
+	Endpoint        *string `json:"endpoint,omitempty"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris          *EphemerisInfo `json:"ephemeris,omitempty"`
+	GeneratedAt        string         `json:"generated_at"`
+	GeneratedFactCount int            `json:"generated_fact_count"`
+	IncludeHouses      bool           `json:"include_houses"`
+	Mode               string         `json:"mode"`
+	RangeEnd           string         `json:"range_end"`
+	RangeStart         string         `json:"range_start"`
+	TimeKnown          bool           `json:"time_known"`
+	TimelinePassCount  int            `json:"timeline_pass_count"`
 }
 
 // TransitInsightsResponse defines model for TransitInsightsResponse.
@@ -21696,7 +21758,10 @@ type TransitSearchInput struct {
 
 // TransitSearchMeta defines model for TransitSearchMeta.
 type TransitSearchMeta struct {
-	Endpoint     *string                 `json:"endpoint,omitempty"`
+	Endpoint *string `json:"endpoint,omitempty"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris    *EphemerisInfo          `json:"ephemeris,omitempty"`
 	GeneratedAt  string                  `json:"generated_at"`
 	RangeEnd     string                  `json:"range_end"`
 	RangeStart   string                  `json:"range_start"`
@@ -21821,8 +21886,11 @@ type TransitTimelineIndexDocumentsResponse struct {
 
 // TransitTimelineIndexMeta defines model for TransitTimelineIndexMeta.
 type TransitTimelineIndexMeta struct {
-	ChartID                string                  `json:"chart_id"`
-	Endpoint               *string                 `json:"endpoint,omitempty"`
+	ChartID  string  `json:"chart_id"`
+	Endpoint *string `json:"endpoint,omitempty"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris              *EphemerisInfo          `json:"ephemeris,omitempty"`
 	GeneratedAt            string                  `json:"generated_at"`
 	GeneratedDocumentCount int                     `json:"generated_document_count"`
 	RangeEnd               string                  `json:"range_end"`
@@ -21844,7 +21912,10 @@ type TransitTimelineInput struct {
 
 // TransitTimelineMeta defines model for TransitTimelineMeta.
 type TransitTimelineMeta struct {
-	Endpoint     *string                 `json:"endpoint,omitempty"`
+	Endpoint *string `json:"endpoint,omitempty"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris    *EphemerisInfo          `json:"ephemeris,omitempty"`
 	GeneratedAt  string                  `json:"generated_at"`
 	RangeEnd     string                  `json:"range_end"`
 	RangeStart   string                  `json:"range_start"`
@@ -22129,12 +22200,15 @@ type VargasMetadata struct {
 	Ayanamsha           string `json:"ayanamsha"`
 	CalibratedDivisions []int  `json:"calibrated_divisions"`
 	EndpointVersion     string `json:"endpoint_version"`
-	HouseSystem         string `json:"house_system"`
-	NodeType            string `json:"node_type"`
-	RequestedDivisions  []int  `json:"requested_divisions"`
-	RulesetVersion      string `json:"ruleset_version"`
-	SupportedDivisions  []int  `json:"supported_divisions"`
-	TimezoneUsed        string `json:"timezone_used"`
+
+	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
+	Ephemeris          *EphemerisInfo `json:"ephemeris,omitempty"`
+	HouseSystem        string         `json:"house_system"`
+	NodeType           string         `json:"node_type"`
+	RequestedDivisions []int          `json:"requested_divisions"`
+	RulesetVersion     string         `json:"ruleset_version"`
+	SupportedDivisions []int          `json:"supported_divisions"`
+	TimezoneUsed       string         `json:"timezone_used"`
 }
 
 // VargasRequest defines model for VargasRequest.
@@ -43676,6 +43750,572 @@ func (a ChineseTodayResponse) MarshalJSON() ([]byte, error) {
 	object["timestamp"], err = json.Marshal(a.Timestamp)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'timestamp': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DashaActivePeriod. Returns the specified
+// element and whether it was found
+func (a DashaActivePeriod) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DashaActivePeriod
+func (a *DashaActivePeriod) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DashaActivePeriod to handle AdditionalProperties
+func (a *DashaActivePeriod) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["duration_years"]; found {
+		err = json.Unmarshal(raw, &a.DurationYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'duration_years': %w", err)
+		}
+		delete(object, "duration_years")
+	}
+
+	if raw, found := object["elapsed_days"]; found {
+		err = json.Unmarshal(raw, &a.ElapsedDays)
+		if err != nil {
+			return fmt.Errorf("error reading 'elapsed_days': %w", err)
+		}
+		delete(object, "elapsed_days")
+	}
+
+	if raw, found := object["elapsed_years"]; found {
+		err = json.Unmarshal(raw, &a.ElapsedYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'elapsed_years': %w", err)
+		}
+		delete(object, "elapsed_years")
+	}
+
+	if raw, found := object["end"]; found {
+		err = json.Unmarshal(raw, &a.End)
+		if err != nil {
+			return fmt.Errorf("error reading 'end': %w", err)
+		}
+		delete(object, "end")
+	}
+
+	if raw, found := object["level"]; found {
+		err = json.Unmarshal(raw, &a.Level)
+		if err != nil {
+			return fmt.Errorf("error reading 'level': %w", err)
+		}
+		delete(object, "level")
+	}
+
+	if raw, found := object["lord"]; found {
+		err = json.Unmarshal(raw, &a.Lord)
+		if err != nil {
+			return fmt.Errorf("error reading 'lord': %w", err)
+		}
+		delete(object, "lord")
+	}
+
+	if raw, found := object["path"]; found {
+		err = json.Unmarshal(raw, &a.Path)
+		if err != nil {
+			return fmt.Errorf("error reading 'path': %w", err)
+		}
+		delete(object, "path")
+	}
+
+	if raw, found := object["progress_fraction"]; found {
+		err = json.Unmarshal(raw, &a.ProgressFraction)
+		if err != nil {
+			return fmt.Errorf("error reading 'progress_fraction': %w", err)
+		}
+		delete(object, "progress_fraction")
+	}
+
+	if raw, found := object["remaining_days"]; found {
+		err = json.Unmarshal(raw, &a.RemainingDays)
+		if err != nil {
+			return fmt.Errorf("error reading 'remaining_days': %w", err)
+		}
+		delete(object, "remaining_days")
+	}
+
+	if raw, found := object["remaining_years"]; found {
+		err = json.Unmarshal(raw, &a.RemainingYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'remaining_years': %w", err)
+		}
+		delete(object, "remaining_years")
+	}
+
+	if raw, found := object["start"]; found {
+		err = json.Unmarshal(raw, &a.Start)
+		if err != nil {
+			return fmt.Errorf("error reading 'start': %w", err)
+		}
+		delete(object, "start")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DashaActivePeriod to handle AdditionalProperties
+func (a DashaActivePeriod) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["duration_years"], err = json.Marshal(a.DurationYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'duration_years': %w", err)
+	}
+
+	object["elapsed_days"], err = json.Marshal(a.ElapsedDays)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'elapsed_days': %w", err)
+	}
+
+	object["elapsed_years"], err = json.Marshal(a.ElapsedYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'elapsed_years': %w", err)
+	}
+
+	object["end"], err = json.Marshal(a.End)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'end': %w", err)
+	}
+
+	object["level"], err = json.Marshal(a.Level)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'level': %w", err)
+	}
+
+	object["lord"], err = json.Marshal(a.Lord)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'lord': %w", err)
+	}
+
+	if a.Path != nil {
+		object["path"], err = json.Marshal(a.Path)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'path': %w", err)
+		}
+	}
+
+	object["progress_fraction"], err = json.Marshal(a.ProgressFraction)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'progress_fraction': %w", err)
+	}
+
+	object["remaining_days"], err = json.Marshal(a.RemainingDays)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'remaining_days': %w", err)
+	}
+
+	object["remaining_years"], err = json.Marshal(a.RemainingYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'remaining_years': %w", err)
+	}
+
+	object["start"], err = json.Marshal(a.Start)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'start': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DashaBalance. Returns the specified
+// element and whether it was found
+func (a DashaBalance) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DashaBalance
+func (a *DashaBalance) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DashaBalance to handle AdditionalProperties
+func (a *DashaBalance) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["actual_start"]; found {
+		err = json.Unmarshal(raw, &a.ActualStart)
+		if err != nil {
+			return fmt.Errorf("error reading 'actual_start': %w", err)
+		}
+		delete(object, "actual_start")
+	}
+
+	if raw, found := object["birth_date"]; found {
+		err = json.Unmarshal(raw, &a.BirthDate)
+		if err != nil {
+			return fmt.Errorf("error reading 'birth_date': %w", err)
+		}
+		delete(object, "birth_date")
+	}
+
+	if raw, found := object["elapsed_fraction"]; found {
+		err = json.Unmarshal(raw, &a.ElapsedFraction)
+		if err != nil {
+			return fmt.Errorf("error reading 'elapsed_fraction': %w", err)
+		}
+		delete(object, "elapsed_fraction")
+	}
+
+	if raw, found := object["elapsed_years"]; found {
+		err = json.Unmarshal(raw, &a.ElapsedYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'elapsed_years': %w", err)
+		}
+		delete(object, "elapsed_years")
+	}
+
+	if raw, found := object["end"]; found {
+		err = json.Unmarshal(raw, &a.End)
+		if err != nil {
+			return fmt.Errorf("error reading 'end': %w", err)
+		}
+		delete(object, "end")
+	}
+
+	if raw, found := object["full_duration_years"]; found {
+		err = json.Unmarshal(raw, &a.FullDurationYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'full_duration_years': %w", err)
+		}
+		delete(object, "full_duration_years")
+	}
+
+	if raw, found := object["lord"]; found {
+		err = json.Unmarshal(raw, &a.Lord)
+		if err != nil {
+			return fmt.Errorf("error reading 'lord': %w", err)
+		}
+		delete(object, "lord")
+	}
+
+	if raw, found := object["remaining_fraction"]; found {
+		err = json.Unmarshal(raw, &a.RemainingFraction)
+		if err != nil {
+			return fmt.Errorf("error reading 'remaining_fraction': %w", err)
+		}
+		delete(object, "remaining_fraction")
+	}
+
+	if raw, found := object["remaining_years"]; found {
+		err = json.Unmarshal(raw, &a.RemainingYears)
+		if err != nil {
+			return fmt.Errorf("error reading 'remaining_years': %w", err)
+		}
+		delete(object, "remaining_years")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DashaBalance to handle AdditionalProperties
+func (a DashaBalance) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["actual_start"], err = json.Marshal(a.ActualStart)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'actual_start': %w", err)
+	}
+
+	object["birth_date"], err = json.Marshal(a.BirthDate)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'birth_date': %w", err)
+	}
+
+	object["elapsed_fraction"], err = json.Marshal(a.ElapsedFraction)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'elapsed_fraction': %w", err)
+	}
+
+	object["elapsed_years"], err = json.Marshal(a.ElapsedYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'elapsed_years': %w", err)
+	}
+
+	object["end"], err = json.Marshal(a.End)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'end': %w", err)
+	}
+
+	object["full_duration_years"], err = json.Marshal(a.FullDurationYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'full_duration_years': %w", err)
+	}
+
+	object["lord"], err = json.Marshal(a.Lord)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'lord': %w", err)
+	}
+
+	object["remaining_fraction"], err = json.Marshal(a.RemainingFraction)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'remaining_fraction': %w", err)
+	}
+
+	object["remaining_years"], err = json.Marshal(a.RemainingYears)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'remaining_years': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DashaMetadata. Returns the specified
+// element and whether it was found
+func (a DashaMetadata) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DashaMetadata
+func (a *DashaMetadata) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DashaMetadata to handle AdditionalProperties
+func (a *DashaMetadata) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["ayanamsha"]; found {
+		err = json.Unmarshal(raw, &a.Ayanamsha)
+		if err != nil {
+			return fmt.Errorf("error reading 'ayanamsha': %w", err)
+		}
+		delete(object, "ayanamsha")
+	}
+
+	if raw, found := object["dasha_mode"]; found {
+		err = json.Unmarshal(raw, &a.DashaMode)
+		if err != nil {
+			return fmt.Errorf("error reading 'dasha_mode': %w", err)
+		}
+		delete(object, "dasha_mode")
+	}
+
+	if raw, found := object["endpoint_version"]; found {
+		err = json.Unmarshal(raw, &a.EndpointVersion)
+		if err != nil {
+			return fmt.Errorf("error reading 'endpoint_version': %w", err)
+		}
+		delete(object, "endpoint_version")
+	}
+
+	if raw, found := object["ephemeris"]; found {
+		err = json.Unmarshal(raw, &a.Ephemeris)
+		if err != nil {
+			return fmt.Errorf("error reading 'ephemeris': %w", err)
+		}
+		delete(object, "ephemeris")
+	}
+
+	if raw, found := object["house_system"]; found {
+		err = json.Unmarshal(raw, &a.HouseSystem)
+		if err != nil {
+			return fmt.Errorf("error reading 'house_system': %w", err)
+		}
+		delete(object, "house_system")
+	}
+
+	if raw, found := object["levels_requested"]; found {
+		err = json.Unmarshal(raw, &a.LevelsRequested)
+		if err != nil {
+			return fmt.Errorf("error reading 'levels_requested': %w", err)
+		}
+		delete(object, "levels_requested")
+	}
+
+	if raw, found := object["node_type"]; found {
+		err = json.Unmarshal(raw, &a.NodeType)
+		if err != nil {
+			return fmt.Errorf("error reading 'node_type': %w", err)
+		}
+		delete(object, "node_type")
+	}
+
+	if raw, found := object["reference_date"]; found {
+		err = json.Unmarshal(raw, &a.ReferenceDate)
+		if err != nil {
+			return fmt.Errorf("error reading 'reference_date': %w", err)
+		}
+		delete(object, "reference_date")
+	}
+
+	if raw, found := object["ruleset_version"]; found {
+		err = json.Unmarshal(raw, &a.RulesetVersion)
+		if err != nil {
+			return fmt.Errorf("error reading 'ruleset_version': %w", err)
+		}
+		delete(object, "ruleset_version")
+	}
+
+	if raw, found := object["system"]; found {
+		err = json.Unmarshal(raw, &a.System)
+		if err != nil {
+			return fmt.Errorf("error reading 'system': %w", err)
+		}
+		delete(object, "system")
+	}
+
+	if raw, found := object["timezone_used"]; found {
+		err = json.Unmarshal(raw, &a.TimezoneUsed)
+		if err != nil {
+			return fmt.Errorf("error reading 'timezone_used': %w", err)
+		}
+		delete(object, "timezone_used")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DashaMetadata to handle AdditionalProperties
+func (a DashaMetadata) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["ayanamsha"], err = json.Marshal(a.Ayanamsha)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'ayanamsha': %w", err)
+	}
+
+	object["dasha_mode"], err = json.Marshal(a.DashaMode)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'dasha_mode': %w", err)
+	}
+
+	object["endpoint_version"], err = json.Marshal(a.EndpointVersion)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'endpoint_version': %w", err)
+	}
+
+	if a.Ephemeris != nil {
+		object["ephemeris"], err = json.Marshal(a.Ephemeris)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'ephemeris': %w", err)
+		}
+	}
+
+	object["house_system"], err = json.Marshal(a.HouseSystem)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'house_system': %w", err)
+	}
+
+	object["levels_requested"], err = json.Marshal(a.LevelsRequested)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'levels_requested': %w", err)
+	}
+
+	object["node_type"], err = json.Marshal(a.NodeType)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'node_type': %w", err)
+	}
+
+	object["reference_date"], err = json.Marshal(a.ReferenceDate)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'reference_date': %w", err)
+	}
+
+	object["ruleset_version"], err = json.Marshal(a.RulesetVersion)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'ruleset_version': %w", err)
+	}
+
+	object["system"], err = json.Marshal(a.System)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'system': %w", err)
+	}
+
+	object["timezone_used"], err = json.Marshal(a.TimezoneUsed)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'timezone_used': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
