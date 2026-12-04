@@ -22075,7 +22075,7 @@ type TransitsCalculateResponse struct {
 // TransitsCalculateTransitPlanet defines model for TransitsCalculateTransitPlanet.
 type TransitsCalculateTransitPlanet struct {
 	AbsPos               float64                `json:"abs_pos"`
-	House                int                    `json:"house"`
+	House                *int                   `json:"house,omitempty"`
 	ID                   string                 `json:"id"`
 	Name                 string                 `json:"name"`
 	Pos                  float64                `json:"pos"`
@@ -24016,10 +24016,21 @@ type V1GeoSearchParams struct {
 
 // V1HoroscopeDailyBulkParams defines parameters for V1HoroscopeDailyBulk.
 type V1HoroscopeDailyBulkParams struct {
-	Date     *string `form:"date,omitempty" json:"date,omitempty"`
+	// Date YYYY-MM-DD or 'today'
+	Date *string `form:"date,omitempty" json:"date,omitempty"`
+
+	// Timezone Timezone (deprecated, use tz_str)
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
-	TzStr    *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
-	Locale   *string `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
+	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
+
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
+
+	// Locale Deprecated alias for lang
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 }
 
 // V1HoroscopeDailySignParams defines parameters for V1HoroscopeDailySign.
@@ -24036,7 +24047,7 @@ type V1HoroscopeDailySignParams struct {
 	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24399,7 +24410,7 @@ type V2HoroscopeDailySignParams struct {
 	Date  *string `form:"date,omitempty" json:"date,omitempty"`
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24562,7 +24573,7 @@ type V3HoroscopeDailySignParams struct {
 	// TzStr Timezone string
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -68867,9 +68878,11 @@ func (a TransitsCalculateTransitPlanet) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'abs_pos': %w", err)
 	}
 
-	object["house"], err = json.Marshal(a.House)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'house': %w", err)
+	if a.House != nil {
+		object["house"], err = json.Marshal(a.House)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'house': %w", err)
+		}
 	}
 
 	object["id"], err = json.Marshal(a.ID)
@@ -83771,9 +83784,21 @@ func NewV1HoroscopeDailyBulkRequest(server string, params *V1HoroscopeDailyBulkP
 
 		}
 
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Locale != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

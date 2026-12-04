@@ -54775,8 +54775,15 @@
             "type": "number"
           },
           "house": {
-            "title": "House",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
           },
           "retrograde": {
             "title": "Retrograde",
@@ -54804,7 +54811,6 @@
           "sign",
           "pos",
           "abs_pos",
-          "house",
           "retrograde",
           "speed"
         ],
@@ -62944,26 +62950,31 @@
         "operationId": "v1_horoscope_daily_bulk",
         "parameters": [
           {
+            "description": "YYYY-MM-DD or 'today'",
             "in": "query",
             "name": "date",
             "required": false,
             "schema": {
               "default": "today",
+              "description": "YYYY-MM-DD or 'today'",
               "title": "Date",
               "type": "string"
             }
           },
           {
+            "description": "Timezone (deprecated, use tz_str)",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
               "default": "UTC",
+              "description": "Timezone (deprecated, use tz_str)",
               "title": "Timezone",
               "type": "string"
             }
           },
           {
+            "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
             "in": "query",
             "name": "tz_str",
             "required": false,
@@ -62976,17 +62987,45 @@
                   "type": "null"
                 }
               ],
+              "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
               "title": "Tz Str"
             }
           },
           {
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+              "title": "Lang"
+            }
+          },
+          {
+            "deprecated": true,
+            "description": "Deprecated alias for lang",
             "in": "query",
             "name": "locale",
             "required": false,
             "schema": {
-              "default": "en",
-              "title": "Locale",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Deprecated alias for lang",
+              "title": "Locale"
             }
           }
         ],
@@ -63153,7 +63192,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -63166,7 +63205,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -69603,7 +69642,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -69616,7 +69655,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -72652,7 +72691,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -72665,7 +72704,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
