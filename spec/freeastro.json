@@ -20647,6 +20647,7 @@
               }
             ],
             "default": "en",
+            "description": "Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').",
             "title": "Lang"
           },
           "size": {
@@ -35982,6 +35983,7 @@
               }
             ],
             "default": "en",
+            "description": "Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').",
             "title": "Lang"
           },
           "size": {
@@ -37665,6 +37667,7 @@
               }
             ],
             "default": "en",
+            "description": "Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').",
             "title": "Lang"
           },
           "size": {
@@ -53947,6 +53950,18 @@
             ],
             "title": "Resolved Time"
           },
+          "orb_policy": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).",
+            "title": "Orb Policy"
+          },
           "ephemeris": {
             "$ref": "#/components/schemas/EphemerisInfo"
           },
@@ -54059,6 +54074,18 @@
               }
             ],
             "title": "Resolved Time"
+          },
+          "orb_policy": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).",
+            "title": "Orb Policy"
           },
           "ephemeris": {
             "$ref": "#/components/schemas/EphemerisInfo"
@@ -54775,8 +54802,15 @@
             "type": "number"
           },
           "house": {
-            "title": "House",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
           },
           "retrograde": {
             "title": "Retrograde",
@@ -54804,7 +54838,6 @@
           "sign",
           "pos",
           "abs_pos",
-          "house",
           "retrograde",
           "speed"
         ],
@@ -62944,26 +62977,31 @@
         "operationId": "v1_horoscope_daily_bulk",
         "parameters": [
           {
+            "description": "YYYY-MM-DD or 'today'",
             "in": "query",
             "name": "date",
             "required": false,
             "schema": {
               "default": "today",
+              "description": "YYYY-MM-DD or 'today'",
               "title": "Date",
               "type": "string"
             }
           },
           {
+            "description": "Timezone (deprecated, use tz_str)",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
               "default": "UTC",
+              "description": "Timezone (deprecated, use tz_str)",
               "title": "Timezone",
               "type": "string"
             }
           },
           {
+            "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
             "in": "query",
             "name": "tz_str",
             "required": false,
@@ -62976,17 +63014,45 @@
                   "type": "null"
                 }
               ],
+              "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
               "title": "Tz Str"
             }
           },
           {
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+              "title": "Lang"
+            }
+          },
+          {
+            "deprecated": true,
+            "description": "Deprecated alias for lang",
             "in": "query",
             "name": "locale",
             "required": false,
             "schema": {
-              "default": "en",
-              "title": "Locale",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Deprecated alias for lang",
+              "title": "Locale"
             }
           }
         ],
@@ -63153,7 +63219,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -63166,7 +63232,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -69603,7 +69669,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -69616,7 +69682,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -72652,7 +72718,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -72665,7 +72731,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },

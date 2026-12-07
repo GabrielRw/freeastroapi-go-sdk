@@ -14510,15 +14510,17 @@ type ExperimentalNatalChartRequest struct {
 	IncludeTablesSvg    *bool                   `json:"include_tables_svg,omitempty"`
 	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                *bool                   `json:"juno,omitempty"`
-	Lang                *string                 `json:"lang,omitempty"`
-	Lat                 *float64                `json:"lat,omitempty"`
-	Lilith              *bool                   `json:"lilith,omitempty"`
-	Lng                 *float64                `json:"lng,omitempty"`
-	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode            *bool                   `json:"mean_node,omitempty"`
-	Minute              *int                    `json:"minute,omitempty"`
-	Month               int                     `json:"month"`
-	Name                *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings                     `json:"orb_settings,omitempty"`
@@ -17996,15 +17998,17 @@ type NatalChartRequest struct {
 	IncludeTables       *bool                   `json:"include_tables,omitempty"`
 	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                *bool                   `json:"juno,omitempty"`
-	Lang                *string                 `json:"lang,omitempty"`
-	Lat                 *float64                `json:"lat,omitempty"`
-	Lilith              *bool                   `json:"lilith,omitempty"`
-	Lng                 *float64                `json:"lng,omitempty"`
-	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode            *bool                   `json:"mean_node,omitempty"`
-	Minute              *int                    `json:"minute,omitempty"`
-	Month               int                     `json:"month"`
-	Name                *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings           `json:"orb_settings,omitempty"`
@@ -18267,15 +18271,17 @@ type NatalInsightsRequest struct {
 	IncludeTables        *bool                   `json:"include_tables,omitempty"`
 	Interpretation       *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                 *bool                   `json:"juno,omitempty"`
-	Lang                 *string                 `json:"lang,omitempty"`
-	Lat                  *float64                `json:"lat,omitempty"`
-	Lilith               *bool                   `json:"lilith,omitempty"`
-	Lng                  *float64                `json:"lng,omitempty"`
-	MeanLilith           *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode             *bool                   `json:"mean_node,omitempty"`
-	Minute               *int                    `json:"minute,omitempty"`
-	Month                int                     `json:"month"`
-	Name                 *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings            `json:"orb_settings,omitempty"`
@@ -21890,14 +21896,17 @@ type TransitTimelineIndexMeta struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
-	Ephemeris              *EphemerisInfo          `json:"ephemeris,omitempty"`
-	GeneratedAt            string                  `json:"generated_at"`
-	GeneratedDocumentCount int                     `json:"generated_document_count"`
-	RangeEnd               string                  `json:"range_end"`
-	RangeStart             string                  `json:"range_start"`
-	ResolvedTime           *map[string]interface{} `json:"resolved_time,omitempty"`
-	TimelinePassCount      int                     `json:"timeline_pass_count"`
-	Version                *string                 `json:"version,omitempty"`
+	Ephemeris              *EphemerisInfo `json:"ephemeris,omitempty"`
+	GeneratedAt            string         `json:"generated_at"`
+	GeneratedDocumentCount int            `json:"generated_document_count"`
+
+	// OrbPolicy Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+	OrbPolicy         *map[string]interface{} `json:"orb_policy,omitempty"`
+	RangeEnd          string                  `json:"range_end"`
+	RangeStart        string                  `json:"range_start"`
+	ResolvedTime      *map[string]interface{} `json:"resolved_time,omitempty"`
+	TimelinePassCount int                     `json:"timeline_pass_count"`
+	Version           *string                 `json:"version,omitempty"`
 }
 
 // TransitTimelineInput defines model for TransitTimelineInput.
@@ -21915,8 +21924,11 @@ type TransitTimelineMeta struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
-	Ephemeris    *EphemerisInfo          `json:"ephemeris,omitempty"`
-	GeneratedAt  string                  `json:"generated_at"`
+	Ephemeris   *EphemerisInfo `json:"ephemeris,omitempty"`
+	GeneratedAt string         `json:"generated_at"`
+
+	// OrbPolicy Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+	OrbPolicy    *map[string]interface{} `json:"orb_policy,omitempty"`
 	RangeEnd     string                  `json:"range_end"`
 	RangeStart   string                  `json:"range_start"`
 	ResolvedTime *map[string]interface{} `json:"resolved_time,omitempty"`
@@ -22075,7 +22087,7 @@ type TransitsCalculateResponse struct {
 // TransitsCalculateTransitPlanet defines model for TransitsCalculateTransitPlanet.
 type TransitsCalculateTransitPlanet struct {
 	AbsPos               float64                `json:"abs_pos"`
-	House                int                    `json:"house"`
+	House                *int                   `json:"house,omitempty"`
 	ID                   string                 `json:"id"`
 	Name                 string                 `json:"name"`
 	Pos                  float64                `json:"pos"`
@@ -24016,10 +24028,21 @@ type V1GeoSearchParams struct {
 
 // V1HoroscopeDailyBulkParams defines parameters for V1HoroscopeDailyBulk.
 type V1HoroscopeDailyBulkParams struct {
-	Date     *string `form:"date,omitempty" json:"date,omitempty"`
+	// Date YYYY-MM-DD or 'today'
+	Date *string `form:"date,omitempty" json:"date,omitempty"`
+
+	// Timezone Timezone (deprecated, use tz_str)
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
-	TzStr    *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
-	Locale   *string `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
+	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
+
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
+
+	// Locale Deprecated alias for lang
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 }
 
 // V1HoroscopeDailySignParams defines parameters for V1HoroscopeDailySign.
@@ -24036,7 +24059,7 @@ type V1HoroscopeDailySignParams struct {
 	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24399,7 +24422,7 @@ type V2HoroscopeDailySignParams struct {
 	Date  *string `form:"date,omitempty" json:"date,omitempty"`
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24562,7 +24585,7 @@ type V3HoroscopeDailySignParams struct {
 	// TzStr Timezone string
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -68867,9 +68890,11 @@ func (a TransitsCalculateTransitPlanet) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'abs_pos': %w", err)
 	}
 
-	object["house"], err = json.Marshal(a.House)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'house': %w", err)
+	if a.House != nil {
+		object["house"], err = json.Marshal(a.House)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'house': %w", err)
+		}
 	}
 
 	object["id"], err = json.Marshal(a.ID)
@@ -83771,9 +83796,21 @@ func NewV1HoroscopeDailyBulkRequest(server string, params *V1HoroscopeDailyBulkP
 
 		}
 
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Locale != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
