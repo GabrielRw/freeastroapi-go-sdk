@@ -2,7 +2,7 @@
 
 package freeastro
 
-// operations lists the 142 operations of the vendored OpenAPI document.
+// operations lists the 144 operations of the vendored OpenAPI document.
 var operations = []OperationInfo{
 	{OperationID: "simple_natal", Method: "POST", Path: "/natal", Accessor: []string{"Natal", "Simple"}, Deprecated: false},
 	{OperationID: "v1_ai_generate", Method: "POST", Path: "/api/v1/ai/generate", Accessor: []string{"AI", "Generate"}, Deprecated: false},
@@ -118,6 +118,8 @@ var operations = []OperationInfo{
 	{OperationID: "v2_vedic_horoscope_daily_personal", Method: "POST", Path: "/api/v2/vedic/horoscope/daily/personal", Accessor: []string{"Vedic", "Horoscope", "DailyPersonal"}, Deprecated: false},
 	{OperationID: "v2_vedic_horoscope_daily_sign", Method: "GET", Path: "/api/v2/vedic/horoscope/daily/sign", Accessor: []string{"Vedic", "Horoscope", "DailySign"}, Deprecated: false},
 	{OperationID: "v2_vedic_kp", Method: "POST", Path: "/api/v2/vedic/kp", Accessor: []string{"Vedic", "KP"}, Deprecated: false},
+	{OperationID: "v2_vedic_kp_horary", Method: "POST", Path: "/api/v2/vedic/kp/horary", Accessor: []string{"Vedic", "KPHorary"}, Deprecated: false},
+	{OperationID: "v2_vedic_kp_horary_table", Method: "GET", Path: "/api/v2/vedic/kp/horary/table", Accessor: []string{"Vedic", "KPHoraryTable"}, Deprecated: false},
 	{OperationID: "v2_vedic_kp_render", Method: "POST", Path: "/api/v2/vedic/kp/render", Accessor: []string{"Vedic", "KPRender"}, Deprecated: false},
 	{OperationID: "v2_vedic_match", Method: "POST", Path: "/api/v2/vedic/match", Accessor: []string{"Vedic", "Match"}, Deprecated: false},
 	{OperationID: "v2_vedic_muhurat_personalized_search", Method: "POST", Path: "/api/v2/vedic/muhurat/personalized-search", Accessor: []string{"Vedic", "Muhurat", "PersonalizedSearch"}, Deprecated: false},

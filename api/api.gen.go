@@ -3195,6 +3195,54 @@ func (e KPChartRequestHouseSystem) Valid() bool {
 	}
 }
 
+// Defines values for KPHoraryRequestAscendantPoint.
+const (
+	Mid   KPHoraryRequestAscendantPoint = "mid"
+	Start KPHoraryRequestAscendantPoint = "start"
+)
+
+// Valid indicates whether the value is a known member of the KPHoraryRequestAscendantPoint enum.
+func (e KPHoraryRequestAscendantPoint) Valid() bool {
+	switch e {
+	case Mid:
+		return true
+	case Start:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for KPHoraryRequestAyanamsha.
+const (
+	KPHoraryRequestAyanamshaKp KPHoraryRequestAyanamsha = "kp"
+)
+
+// Valid indicates whether the value is a known member of the KPHoraryRequestAyanamsha enum.
+func (e KPHoraryRequestAyanamsha) Valid() bool {
+	switch e {
+	case KPHoraryRequestAyanamshaKp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for KPHoraryRequestHouseSystem.
+const (
+	KPHoraryRequestHouseSystemPlacidus KPHoraryRequestHouseSystem = "placidus"
+)
+
+// Valid indicates whether the value is a known member of the KPHoraryRequestHouseSystem enum.
+func (e KPHoraryRequestHouseSystem) Valid() bool {
+	switch e {
+	case KPHoraryRequestHouseSystemPlacidus:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for KabbalahDataKind.
 const (
 	KabbalahDataKindKabbalah KabbalahDataKind = "kabbalah"
@@ -10778,6 +10826,9 @@ type BaseChartRequestV1 struct {
 	// NodeType Node type (mean/true)
 	NodeType *string `json:"node_type,omitempty"`
 
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
+
 	// TzStr Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
 	TzStr *string `json:"tz_str,omitempty"`
 
@@ -13318,6 +13369,9 @@ type DashaRequestV1 struct {
 	// NodeType Node type (mean/true)
 	NodeType *string `json:"node_type,omitempty"`
 
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
+
 	// TzStr Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
 	TzStr *string `json:"tz_str,omitempty"`
 
@@ -14510,15 +14564,17 @@ type ExperimentalNatalChartRequest struct {
 	IncludeTablesSvg    *bool                   `json:"include_tables_svg,omitempty"`
 	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                *bool                   `json:"juno,omitempty"`
-	Lang                *string                 `json:"lang,omitempty"`
-	Lat                 *float64                `json:"lat,omitempty"`
-	Lilith              *bool                   `json:"lilith,omitempty"`
-	Lng                 *float64                `json:"lng,omitempty"`
-	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode            *bool                   `json:"mean_node,omitempty"`
-	Minute              *int                    `json:"minute,omitempty"`
-	Month               int                     `json:"month"`
-	Name                *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings                     `json:"orb_settings,omitempty"`
@@ -16395,6 +16451,154 @@ type KPDashaTimelinePeriod struct {
 	SubPeriods    *[]KPDashaTimelinePeriod `json:"sub_periods,omitempty"`
 }
 
+// KPHoraryDivision defines model for KPHoraryDivision.
+type KPHoraryDivision struct {
+	EndDegree           float64 `json:"end_degree"`
+	Nakshatra           string  `json:"nakshatra"`
+	NakshatraID         int     `json:"nakshatra_id"`
+	Number              int     `json:"number"`
+	Sign                string  `json:"sign"`
+	SignID              int     `json:"sign_id"`
+	SignLord            string  `json:"sign_lord"`
+	SpanDegrees         float64 `json:"span_degrees"`
+	SplitAtSignBoundary bool    `json:"split_at_sign_boundary"`
+	StarLord            string  `json:"star_lord"`
+	StartDegree         float64 `json:"start_degree"`
+	StartDegreeInSign   float64 `json:"start_degree_in_sign"`
+	StartDms            string  `json:"start_dms"`
+	SubLord             string  `json:"sub_lord"`
+}
+
+// KPHoraryInfo defines model for KPHoraryInfo.
+type KPHoraryInfo struct {
+	AscendantDegree float64          `json:"ascendant_degree"`
+	AscendantPoint  string           `json:"ascendant_point"`
+	AscendantPolicy string           `json:"ascendant_policy"`
+	CuspMethod      string           `json:"cusp_method"`
+	Division        KPHoraryDivision `json:"division"`
+	Number          int              `json:"number"`
+}
+
+// KPHoraryMetadata defines model for KPHoraryMetadata.
+type KPHoraryMetadata struct {
+	Ayanamsha                 string         `json:"ayanamsha"`
+	CalculationEngine         string         `json:"calculation_engine"`
+	EndpointVersion           string         `json:"endpoint_version"`
+	HoraryAscendantPolicy     string         `json:"horary_ascendant_policy"`
+	HorarySolver              KPHorarySolver `json:"horary_solver"`
+	HouseCode                 string         `json:"house_code"`
+	HouseSystem               string         `json:"house_system"`
+	JulianDayUt               float64        `json:"julian_day_ut"`
+	NodePolicy                string         `json:"node_policy"`
+	NodeType                  string         `json:"node_type"`
+	PlanetPositionPolicy      string         `json:"planet_position_policy"`
+	RulesetVersion            string         `json:"ruleset_version"`
+	SignificatorPolicy        string         `json:"significator_policy"`
+	SubdivisionBasis          string         `json:"subdivision_basis"`
+	SubdivisionBoundaryPolicy string         `json:"subdivision_boundary_policy"`
+	TimezoneUsed              string         `json:"timezone_used"`
+}
+
+// KPHoraryRequest defines model for KPHoraryRequest.
+type KPHoraryRequest struct {
+	// AscendantPoint Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+	AscendantPoint *KPHoraryRequestAscendantPoint `json:"ascendant_point,omitempty"`
+
+	// Ayanamsha KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+	Ayanamsha *KPHoraryRequestAyanamsha `json:"ayanamsha,omitempty"`
+
+	// City Place where the question was asked (optional if lat/lng are given)
+	City *string `json:"city,omitempty"`
+
+	// DashaLevels Vimshottari depth from the question-moment Moon: 1=Maha, 2=+Antar, 3=+Pratyantar.
+	DashaLevels *int `json:"dasha_levels,omitempty"`
+
+	// Day Day the question was asked (1-31)
+	Day int `json:"day"`
+
+	// HoraryNumber KP horary number chosen by the querent (1-249). It fixes the Ascendant at the start degree of the matching KP sub; see GET /api/v2/vedic/kp/horary/table.
+	HoraryNumber int `json:"horary_number"`
+
+	// Hour Hour the question was asked (0-23)
+	Hour int `json:"hour"`
+
+	// HouseSystem KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+	HouseSystem *KPHoraryRequestHouseSystem `json:"house_system,omitempty"`
+
+	// Lat Latitude
+	Lat *float64 `json:"lat,omitempty"`
+
+	// Lng Longitude
+	Lng *float64 `json:"lng,omitempty"`
+
+	// Minute Minute the question was asked (0-59)
+	Minute int `json:"minute"`
+
+	// Month Month the question was asked (1-12)
+	Month int `json:"month"`
+
+	// NodeType Node type (mean/true)
+	NodeType *string `json:"node_type,omitempty"`
+
+	// ReferenceDate Date used to mark the active dasha periods. Defaults to the local date of the question.
+	ReferenceDate *Date `json:"reference_date,omitempty"`
+
+	// Second Second the question was asked (0-59)
+	Second *int `json:"second,omitempty"`
+
+	// TzStr Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
+	TzStr *string `json:"tz_str,omitempty"`
+
+	// Year Year the question was asked (0-2399; 0 = 1 BCE)
+	Year int `json:"year"`
+}
+
+// KPHoraryRequestAscendantPoint Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+type KPHoraryRequestAscendantPoint string
+
+// KPHoraryRequestAyanamsha KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+type KPHoraryRequestAyanamsha string
+
+// KPHoraryRequestHouseSystem KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+type KPHoraryRequestHouseSystem string
+
+// KPHoraryResponse defines model for KPHoraryResponse.
+type KPHoraryResponse struct {
+	Angles             KPAngles             `json:"angles"`
+	Ascendant          KPAscendant          `json:"ascendant"`
+	Ayanamsha          KPAyanamsha          `json:"ayanamsha"`
+	CuspalSubLordTable []KPCuspalSubLordRow `json:"cuspal_sub_lord_table"`
+	Cusps              []KPCusp             `json:"cusps"`
+
+	// Dasha Vimshottari dasha from the Moon at the question moment. It keeps the /kp dasha shape, so birth_balance is the balance running at the question moment.
+	Dasha               KPDashaResponse        `json:"dasha"`
+	Horary              KPHoraryInfo           `json:"horary"`
+	HouseSignificators  []KPHouseSignificator  `json:"house_significators"`
+	Metadata            KPHoraryMetadata       `json:"metadata"`
+	PlanetSignificators []KPPlanetSignificator `json:"planet_significators"`
+	Planets             []KPPlanet             `json:"planets"`
+	Question            KPBirthContext         `json:"question"`
+	RulingPlanets       KPRulingPlanets        `json:"ruling_planets"`
+	System              KPSystem               `json:"system"`
+}
+
+// KPHorarySolver defines model for KPHorarySolver.
+type KPHorarySolver struct {
+	AscendantResidualArcseconds float64 `json:"ascendant_residual_arcseconds"`
+	TropicalAscendantDegrees    float64 `json:"tropical_ascendant_degrees"`
+	TrueAyanamshaDegrees        float64 `json:"true_ayanamsha_degrees"`
+	TrueObliquityDegrees        float64 `json:"true_obliquity_degrees"`
+}
+
+// KPHoraryTableResponse defines model for KPHoraryTableResponse.
+type KPHoraryTableResponse struct {
+	Count int `json:"count"`
+
+	// DefaultAscendantPoint Ascendant placement used when a horary request omits ascendant_point.
+	DefaultAscendantPoint string             `json:"default_ascendant_point"`
+	Divisions             []KPHoraryDivision `json:"divisions"`
+}
+
 // KPHouseSignificator defines model for KPHouseSignificator.
 type KPHouseSignificator struct {
 	House         int                       `json:"house"`
@@ -16483,17 +16687,20 @@ type KPRulingComponent struct {
 
 // KPRulingPlanets defines model for KPRulingPlanets.
 type KPRulingPlanets struct {
-	Ascendant          KPRulingPoint       `json:"ascendant"`
-	Components         []KPRulingComponent `json:"components"`
-	DayLord            string              `json:"day_lord"`
-	DayLordPolicy      string              `json:"day_lord_policy"`
-	Moment             string              `json:"moment"`
-	MomentBasis        string              `json:"moment_basis"`
-	Moon               KPRulingPoint       `json:"moon"`
-	OrderedUnique      []string            `json:"ordered_unique"`
-	RankedByRepetition []KPRulingRank      `json:"ranked_by_repetition"`
-	SelectionOrder     []string            `json:"selection_order"`
-	TimezoneUsed       string              `json:"timezone_used"`
+	Ascendant     KPRulingPoint       `json:"ascendant"`
+	Components    []KPRulingComponent `json:"components"`
+	DayLord       string              `json:"day_lord"`
+	DayLordPolicy string              `json:"day_lord_policy"`
+
+	// DayStart Local sunrise that opened the Vedic day used for day_lord. Omitted when the Sun did not rise (polar night or midnight sun) and the civil weekday was used instead.
+	DayStart           *string        `json:"day_start,omitempty"`
+	Moment             string         `json:"moment"`
+	MomentBasis        string         `json:"moment_basis"`
+	Moon               KPRulingPoint  `json:"moon"`
+	OrderedUnique      []string       `json:"ordered_unique"`
+	RankedByRepetition []KPRulingRank `json:"ranked_by_repetition"`
+	SelectionOrder     []string       `json:"selection_order"`
+	TimezoneUsed       string         `json:"timezone_used"`
 }
 
 // KPRulingPoint defines model for KPRulingPoint.
@@ -17996,15 +18203,17 @@ type NatalChartRequest struct {
 	IncludeTables       *bool                   `json:"include_tables,omitempty"`
 	Interpretation      *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                *bool                   `json:"juno,omitempty"`
-	Lang                *string                 `json:"lang,omitempty"`
-	Lat                 *float64                `json:"lat,omitempty"`
-	Lilith              *bool                   `json:"lilith,omitempty"`
-	Lng                 *float64                `json:"lng,omitempty"`
-	MeanLilith          *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode            *bool                   `json:"mean_node,omitempty"`
-	Minute              *int                    `json:"minute,omitempty"`
-	Month               int                     `json:"month"`
-	Name                *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings           `json:"orb_settings,omitempty"`
@@ -18267,15 +18476,17 @@ type NatalInsightsRequest struct {
 	IncludeTables        *bool                   `json:"include_tables,omitempty"`
 	Interpretation       *InterpretationSettings `json:"interpretation,omitempty"`
 	Juno                 *bool                   `json:"juno,omitempty"`
-	Lang                 *string                 `json:"lang,omitempty"`
-	Lat                  *float64                `json:"lat,omitempty"`
-	Lilith               *bool                   `json:"lilith,omitempty"`
-	Lng                  *float64                `json:"lng,omitempty"`
-	MeanLilith           *bool                   `json:"mean_lilith,omitempty"`
-	MeanNode             *bool                   `json:"mean_node,omitempty"`
-	Minute               *int                    `json:"minute,omitempty"`
-	Month                int                     `json:"month"`
-	Name                 *string                 `json:"name,omitempty"`
+
+	// Lang Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+	Lang       *string  `json:"lang,omitempty"`
+	Lat        *float64 `json:"lat,omitempty"`
+	Lilith     *bool    `json:"lilith,omitempty"`
+	Lng        *float64 `json:"lng,omitempty"`
+	MeanLilith *bool    `json:"mean_lilith,omitempty"`
+	MeanNode   *bool    `json:"mean_node,omitempty"`
+	Minute     *int     `json:"minute,omitempty"`
+	Month      int      `json:"month"`
+	Name       *string  `json:"name,omitempty"`
 
 	// OrbSettings Optional per-aspect detection orbs in degrees. Partial overrides are accepted. The same values control calculated aspects and SVG aspect lines; use 0 to disable an aspect type. Aspect names are case-insensitive.
 	OrbSettings         *AspectOrbSettings            `json:"orb_settings,omitempty"`
@@ -18697,6 +18908,7 @@ type PanchangRequestV1 struct {
 	Lng       *float64 `json:"lng,omitempty"`
 	Minute    *int     `json:"minute,omitempty"`
 	Month     int      `json:"month"`
+	Second    *int     `json:"second,omitempty"`
 	TzStr     *string  `json:"tz_str,omitempty"`
 
 	// Year Astronomical year (0-2399; 0 = 1 BCE)
@@ -21890,14 +22102,17 @@ type TransitTimelineIndexMeta struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
-	Ephemeris              *EphemerisInfo          `json:"ephemeris,omitempty"`
-	GeneratedAt            string                  `json:"generated_at"`
-	GeneratedDocumentCount int                     `json:"generated_document_count"`
-	RangeEnd               string                  `json:"range_end"`
-	RangeStart             string                  `json:"range_start"`
-	ResolvedTime           *map[string]interface{} `json:"resolved_time,omitempty"`
-	TimelinePassCount      int                     `json:"timeline_pass_count"`
-	Version                *string                 `json:"version,omitempty"`
+	Ephemeris              *EphemerisInfo `json:"ephemeris,omitempty"`
+	GeneratedAt            string         `json:"generated_at"`
+	GeneratedDocumentCount int            `json:"generated_document_count"`
+
+	// OrbPolicy Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+	OrbPolicy         *map[string]interface{} `json:"orb_policy,omitempty"`
+	RangeEnd          string                  `json:"range_end"`
+	RangeStart        string                  `json:"range_start"`
+	ResolvedTime      *map[string]interface{} `json:"resolved_time,omitempty"`
+	TimelinePassCount int                     `json:"timeline_pass_count"`
+	Version           *string                 `json:"version,omitempty"`
 }
 
 // TransitTimelineInput defines model for TransitTimelineInput.
@@ -21915,8 +22130,11 @@ type TransitTimelineMeta struct {
 	Endpoint *string `json:"endpoint,omitempty"`
 
 	// Ephemeris Ephemeris engine that computed a response (calculation provenance).
-	Ephemeris    *EphemerisInfo          `json:"ephemeris,omitempty"`
-	GeneratedAt  string                  `json:"generated_at"`
+	Ephemeris   *EphemerisInfo `json:"ephemeris,omitempty"`
+	GeneratedAt string         `json:"generated_at"`
+
+	// OrbPolicy Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+	OrbPolicy    *map[string]interface{} `json:"orb_policy,omitempty"`
 	RangeEnd     string                  `json:"range_end"`
 	RangeStart   string                  `json:"range_start"`
 	ResolvedTime *map[string]interface{} `json:"resolved_time,omitempty"`
@@ -22075,7 +22293,7 @@ type TransitsCalculateResponse struct {
 // TransitsCalculateTransitPlanet defines model for TransitsCalculateTransitPlanet.
 type TransitsCalculateTransitPlanet struct {
 	AbsPos               float64                `json:"abs_pos"`
-	House                int                    `json:"house"`
+	House                *int                   `json:"house,omitempty"`
 	ID                   string                 `json:"id"`
 	Name                 string                 `json:"name"`
 	Pos                  float64                `json:"pos"`
@@ -22187,6 +22405,9 @@ type VargaRequest struct {
 
 	// NodeType Node type (mean/true)
 	NodeType *string `json:"node_type,omitempty"`
+
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
 
 	// TzStr Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
 	TzStr *string `json:"tz_str,omitempty"`
@@ -22521,6 +22742,9 @@ type VedicChartRequest struct {
 
 	// NodeType Node type (mean/true)
 	NodeType *string `json:"node_type,omitempty"`
+
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
 
 	// TzStr Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
 	TzStr *string `json:"tz_str,omitempty"`
@@ -22884,6 +23108,9 @@ type VedicGocharTimelineRequest struct {
 
 	// RangeStart Range start in YYYY-MM-DD
 	RangeStart string `json:"range_start"`
+
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
 
 	// TransitHour Transit hour (0-23)
 	TransitHour *int `json:"transit_hour,omitempty"`
@@ -23342,6 +23569,9 @@ type VedicTransitInsightsRequest struct {
 
 	// NodeType Node type (mean/true)
 	NodeType *string `json:"node_type,omitempty"`
+
+	// Second Second of birth (0-59)
+	Second *int `json:"second,omitempty"`
 
 	// TransitDay Transit day
 	TransitDay int `json:"transit_day"`
@@ -24016,10 +24246,21 @@ type V1GeoSearchParams struct {
 
 // V1HoroscopeDailyBulkParams defines parameters for V1HoroscopeDailyBulk.
 type V1HoroscopeDailyBulkParams struct {
-	Date     *string `form:"date,omitempty" json:"date,omitempty"`
+	// Date YYYY-MM-DD or 'today'
+	Date *string `form:"date,omitempty" json:"date,omitempty"`
+
+	// Timezone Timezone (deprecated, use tz_str)
 	Timezone *string `form:"timezone,omitempty" json:"timezone,omitempty"`
-	TzStr    *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
-	Locale   *string `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
+	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
+
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
+
+	// Locale Deprecated alias for lang
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 }
 
 // V1HoroscopeDailySignParams defines parameters for V1HoroscopeDailySign.
@@ -24036,7 +24277,7 @@ type V1HoroscopeDailySignParams struct {
 	// TzStr Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24399,7 +24640,7 @@ type V2HoroscopeDailySignParams struct {
 	Date  *string `form:"date,omitempty" json:"date,omitempty"`
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24562,7 +24803,7 @@ type V3HoroscopeDailySignParams struct {
 	// TzStr Timezone string
 	TzStr *string `form:"tz_str,omitempty" json:"tz_str,omitempty"`
 
-	// Lang Interpretation language. Supported: en, fr, it, hi. Default: en
+	// Lang Interpretation language. Supported: en, fr, it, hi, ar. Default: en
 	Lang *string `form:"lang,omitempty" json:"lang,omitempty"`
 
 	// Locale Deprecated alias for lang
@@ -24861,6 +25102,9 @@ type V2VedicHoroscopeDailyPersonalJSONRequestBody = DailyVedicHoroscopeRequest
 
 // V2VedicKpJSONRequestBody defines body for V2VedicKp for application/json ContentType.
 type V2VedicKpJSONRequestBody = KPChartRequest
+
+// V2VedicKpHoraryJSONRequestBody defines body for V2VedicKpHorary for application/json ContentType.
+type V2VedicKpHoraryJSONRequestBody = KPHoraryRequest
 
 // V2VedicKpRenderJSONRequestBody defines body for V2VedicKpRender for application/json ContentType.
 type V2VedicKpRenderJSONRequestBody = KPChartRenderRequest
@@ -68867,9 +69111,11 @@ func (a TransitsCalculateTransitPlanet) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'abs_pos': %w", err)
 	}
 
-	object["house"], err = json.Marshal(a.House)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'house': %w", err)
+	if a.House != nil {
+		object["house"], err = json.Marshal(a.House)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'house': %w", err)
+		}
 	}
 
 	object["id"], err = json.Marshal(a.ID)
@@ -77116,6 +77362,44 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v2/vedic/kp (the `V2VedicKp` operationId).
 	V2VedicKp(ctx context.Context, body V2VedicKpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// V2VedicKpHoraryWithBody Get KP Horary Chart from a 1-249 Number (v2)
+	//
+	// Return a Krishnamurti Paddhati horary (Prashna) chart.
+	//
+	// The querent's number (1-249) fixes the Ascendant at the start of the
+	// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+	// raises that Ascendant at the question's latitude. Planets, significators,
+	// ruling planets and dasha are calculated for the moment and place of the
+	// question.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+	V2VedicKpHoraryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// V2VedicKpHorary Get KP Horary Chart from a 1-249 Number (v2)
+	//
+	// Return a Krishnamurti Paddhati horary (Prashna) chart.
+	//
+	// The querent's number (1-249) fixes the Ascendant at the start of the
+	// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+	// raises that Ascendant at the question's latitude. Planets, significators,
+	// ruling planets and dasha are calculated for the moment and place of the
+	// question.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+	V2VedicKpHorary(ctx context.Context, body V2VedicKpHoraryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// V2VedicKpHoraryTable List the 249 KP Horary Numbers (v2)
+	//
+	// Return the 249 KP horary divisions: 243 subs, with the six subs that
+	// straddle a sign boundary split in two.
+	//
+	// Corresponds with GET /api/v2/vedic/kp/horary/table (the `V2VedicKpHoraryTable` operationId).
+	V2VedicKpHoraryTable(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// V2VedicKpRenderWithBody Render KP Chart and Tables (v2)
 	//
 	// Render the same complete KP calculation as an accessible SVG or PNG.
@@ -81637,6 +81921,74 @@ func (c *Client) V2VedicKp(ctx context.Context, body V2VedicKpJSONRequestBody, r
 	return c.Client.Do(req)
 }
 
+// V2VedicKpHoraryWithBody Get KP Horary Chart from a 1-249 Number (v2)
+//
+// Return a Krishnamurti Paddhati horary (Prashna) chart.
+//
+// The querent's number (1-249) fixes the Ascendant at the start of the
+// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+// raises that Ascendant at the question's latitude. Planets, significators,
+// ruling planets and dasha are calculated for the moment and place of the
+// question.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+func (c *Client) V2VedicKpHoraryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV2VedicKpHoraryRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// V2VedicKpHorary Get KP Horary Chart from a 1-249 Number (v2)
+//
+// Return a Krishnamurti Paddhati horary (Prashna) chart.
+//
+// The querent's number (1-249) fixes the Ascendant at the start of the
+// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+// raises that Ascendant at the question's latitude. Planets, significators,
+// ruling planets and dasha are calculated for the moment and place of the
+// question.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+func (c *Client) V2VedicKpHorary(ctx context.Context, body V2VedicKpHoraryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV2VedicKpHoraryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// V2VedicKpHoraryTable List the 249 KP Horary Numbers (v2)
+//
+// Return the 249 KP horary divisions: 243 subs, with the six subs that
+// straddle a sign boundary split in two.
+//
+// Corresponds with GET /api/v2/vedic/kp/horary/table (the `V2VedicKpHoraryTable` operationId).
+func (c *Client) V2VedicKpHoraryTable(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV2VedicKpHoraryTableRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // V2VedicKpRenderWithBody Render KP Chart and Tables (v2)
 //
 // Render the same complete KP calculation as an accessible SVG or PNG.
@@ -83771,9 +84123,21 @@ func NewV1HoroscopeDailyBulkRequest(server string, params *V1HoroscopeDailyBulkP
 
 		}
 
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Locale != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -89095,6 +89459,73 @@ func NewV2VedicKpRequestWithBody(server string, contentType string, body io.Read
 	return req, nil
 }
 
+// NewV2VedicKpHoraryRequest calls the generic V2VedicKpHorary builder with application/json body
+func NewV2VedicKpHoraryRequest(server string, body V2VedicKpHoraryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewV2VedicKpHoraryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewV2VedicKpHoraryRequestWithBody constructs an http.Request for the V2VedicKpHorary method, with any body, and a specified content type
+func NewV2VedicKpHoraryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v2/vedic/kp/horary")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewV2VedicKpHoraryTableRequest constructs an http.Request for the V2VedicKpHoraryTable method
+func NewV2VedicKpHoraryTableRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v2/vedic/kp/horary/table")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewV2VedicKpRenderRequest calls the generic V2VedicKpRender builder with application/json body
 func NewV2VedicKpRenderRequest(server string, body V2VedicKpRenderJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -92614,6 +93045,46 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/v2/vedic/kp (the `V2VedicKp` operationId).
 	V2VedicKpWithResponse(ctx context.Context, body V2VedicKpJSONRequestBody, reqEditors ...RequestEditorFn) (*V2VedicKpResponse, error)
+
+	// V2VedicKpHoraryWithBodyWithResponse Get KP Horary Chart from a 1-249 Number (v2)
+	//
+	// Return a Krishnamurti Paddhati horary (Prashna) chart.
+	//
+	// The querent's number (1-249) fixes the Ascendant at the start of the
+	// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+	// raises that Ascendant at the question's latitude. Planets, significators,
+	// ruling planets and dasha are calculated for the moment and place of the
+	// question.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+	V2VedicKpHoraryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryResponse, error)
+
+	// V2VedicKpHoraryWithResponse Get KP Horary Chart from a 1-249 Number (v2)
+	//
+	// Return a Krishnamurti Paddhati horary (Prashna) chart.
+	//
+	// The querent's number (1-249) fixes the Ascendant at the start of the
+	// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+	// raises that Ascendant at the question's latitude. Planets, significators,
+	// ruling planets and dasha are calculated for the moment and place of the
+	// question.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+	V2VedicKpHoraryWithResponse(ctx context.Context, body V2VedicKpHoraryJSONRequestBody, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryResponse, error)
+
+	// V2VedicKpHoraryTableWithResponse List the 249 KP Horary Numbers (v2)
+	//
+	// Return the 249 KP horary divisions: 243 subs, with the six subs that
+	// straddle a sign boundary split in two.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v2/vedic/kp/horary/table (the `V2VedicKpHoraryTable` operationId).
+	V2VedicKpHoraryTableWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryTableResponse, error)
 
 	// V2VedicKpRenderWithBodyWithResponse Render KP Chart and Tables (v2)
 	//
@@ -104780,6 +105251,207 @@ func (r V2VedicKpResponse) ContentType() string {
 	return ""
 }
 
+type V2VedicKpHoraryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *KPHoraryResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ServiceUnavailable
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON200() *KPHoraryResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON500() *InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r V2VedicKpHoraryResponse) GetJSON503() *ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r V2VedicKpHoraryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r V2VedicKpHoraryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r V2VedicKpHoraryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r V2VedicKpHoraryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type V2VedicKpHoraryTableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *KPHoraryTableResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ServiceUnavailable
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON200() *KPHoraryTableResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON500() *InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r V2VedicKpHoraryTableResponse) GetJSON503() *ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r V2VedicKpHoraryTableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r V2VedicKpHoraryTableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r V2VedicKpHoraryTableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r V2VedicKpHoraryTableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type V2VedicKpRenderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -111048,6 +111720,64 @@ func (c *ClientWithResponses) V2VedicKpWithResponse(ctx context.Context, body V2
 		return nil, err
 	}
 	return ParseV2VedicKpResponse(rsp)
+}
+
+// V2VedicKpHoraryWithBodyWithResponse Get KP Horary Chart from a 1-249 Number (v2)
+//
+// Return a Krishnamurti Paddhati horary (Prashna) chart.
+//
+// The querent's number (1-249) fixes the Ascendant at the start of the
+// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+// raises that Ascendant at the question's latitude. Planets, significators,
+// ruling planets and dasha are calculated for the moment and place of the
+// question.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+func (c *ClientWithResponses) V2VedicKpHoraryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryResponse, error) {
+	rsp, err := c.V2VedicKpHoraryWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV2VedicKpHoraryResponse(rsp)
+}
+
+// V2VedicKpHoraryWithResponse Get KP Horary Chart from a 1-249 Number (v2)
+//
+// Return a Krishnamurti Paddhati horary (Prashna) chart.
+//
+// The querent's number (1-249) fixes the Ascendant at the start of the
+// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+// raises that Ascendant at the question's latitude. Planets, significators,
+// ruling planets and dasha are calculated for the moment and place of the
+// question.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v2/vedic/kp/horary (the `V2VedicKpHorary` operationId).
+func (c *ClientWithResponses) V2VedicKpHoraryWithResponse(ctx context.Context, body V2VedicKpHoraryJSONRequestBody, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryResponse, error) {
+	rsp, err := c.V2VedicKpHorary(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV2VedicKpHoraryResponse(rsp)
+}
+
+// V2VedicKpHoraryTableWithResponse List the 249 KP Horary Numbers (v2)
+//
+// Return the 249 KP horary divisions: 243 subs, with the six subs that
+// straddle a sign boundary split in two.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v2/vedic/kp/horary/table (the `V2VedicKpHoraryTable` operationId).
+func (c *ClientWithResponses) V2VedicKpHoraryTableWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*V2VedicKpHoraryTableResponse, error) {
+	rsp, err := c.V2VedicKpHoraryTable(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV2VedicKpHoraryTableResponse(rsp)
 }
 
 // V2VedicKpRenderWithBodyWithResponse Render KP Chart and Tables (v2)
@@ -121852,6 +122582,177 @@ func ParseV2VedicKpResponse(rsp *http.Response) (*V2VedicKpResponse, error) {
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseV2VedicKpHoraryResponse parses an HTTP response from a V2VedicKpHoraryWithResponse call
+func ParseV2VedicKpHoraryResponse(rsp *http.Response) (*V2VedicKpHoraryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &V2VedicKpHoraryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KPHoraryResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseV2VedicKpHoraryTableResponse parses an HTTP response from a V2VedicKpHoraryTableWithResponse call
+func ParseV2VedicKpHoraryTableResponse(rsp *http.Response) (*V2VedicKpHoraryTableResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &V2VedicKpHoraryTableResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KPHoraryTableResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest TooManyRequests
