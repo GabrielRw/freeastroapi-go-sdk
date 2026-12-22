@@ -1123,6 +1123,39 @@ func (s *VedicService) KP(ctx context.Context, body api.KPChartRequest, opts ...
 	return decoded(resp.JSON200, resp.HTTPResponse, resp.Body)
 }
 
+// KPHorary calls POST /api/v2/vedic/kp/horary (operation v2_vedic_kp_horary).
+//
+// Get KP Horary Chart from a 1-249 Number (v2).
+//
+// Return a Krishnamurti Paddhati horary (Prashna) chart.
+//
+// The querent's number (1-249) fixes the Ascendant at the start of the
+// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+// raises that Ascendant at the question's latitude. Planets, significators,
+// ruling planets and dasha are calculated for the moment and place of the
+// question.
+func (s *VedicService) KPHorary(ctx context.Context, body api.KPHoraryRequest, opts ...RequestOption) (*api.KPHoraryResponse, error) {
+	resp, err := s.core.api.V2VedicKpHoraryWithResponse(s.core.call(ctx, "v2_vedic_kp_horary", "application/json", opts), body)
+	if err != nil {
+		return nil, err
+	}
+	return decoded(resp.JSON200, resp.HTTPResponse, resp.Body)
+}
+
+// KPHoraryTable calls GET /api/v2/vedic/kp/horary/table (operation v2_vedic_kp_horary_table).
+//
+// List the 249 KP Horary Numbers (v2).
+//
+// Return the 249 KP horary divisions: 243 subs, with the six subs that
+// straddle a sign boundary split in two.
+func (s *VedicService) KPHoraryTable(ctx context.Context, opts ...RequestOption) (*api.KPHoraryTableResponse, error) {
+	resp, err := s.core.api.V2VedicKpHoraryTableWithResponse(s.core.call(ctx, "v2_vedic_kp_horary_table", "application/json", opts))
+	if err != nil {
+		return nil, err
+	}
+	return decoded(resp.JSON200, resp.HTTPResponse, resp.Body)
+}
+
 // KPRender calls POST /api/v2/vedic/kp/render (operation v2_vedic_kp_render).
 //
 // Render KP Chart and Tables (v2).
