@@ -20,16 +20,16 @@ import (
 
 // Defines values for AlphabetDefinitionDirection.
 const (
-	Ltr AlphabetDefinitionDirection = "ltr"
-	Rtl AlphabetDefinitionDirection = "rtl"
+	AlphabetDefinitionDirectionLtr AlphabetDefinitionDirection = "ltr"
+	AlphabetDefinitionDirectionRtl AlphabetDefinitionDirection = "rtl"
 )
 
 // Valid indicates whether the value is a known member of the AlphabetDefinitionDirection enum.
 func (e AlphabetDefinitionDirection) Valid() bool {
 	switch e {
-	case Ltr:
+	case AlphabetDefinitionDirectionLtr:
 		return true
-	case Rtl:
+	case AlphabetDefinitionDirectionRtl:
 		return true
 	default:
 		return false
@@ -558,6 +558,177 @@ func (e AtomicReportRequestDstPolicy) Valid() bool {
 	}
 }
 
+// Defines values for BaziChartRenderRequestCalendar.
+const (
+	BaziChartRenderRequestCalendarGregorian BaziChartRenderRequestCalendar = "gregorian"
+	BaziChartRenderRequestCalendarJulian    BaziChartRenderRequestCalendar = "julian"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestCalendar enum.
+func (e BaziChartRenderRequestCalendar) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestCalendarGregorian:
+		return true
+	case BaziChartRenderRequestCalendarJulian:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestColumnOrder.
+const (
+	BaziChartRenderRequestColumnOrderLtr BaziChartRenderRequestColumnOrder = "ltr"
+	BaziChartRenderRequestColumnOrderRtl BaziChartRenderRequestColumnOrder = "rtl"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestColumnOrder enum.
+func (e BaziChartRenderRequestColumnOrder) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestColumnOrderLtr:
+		return true
+	case BaziChartRenderRequestColumnOrderRtl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestFormat.
+const (
+	BaziChartRenderRequestFormatPng BaziChartRenderRequestFormat = "png"
+	BaziChartRenderRequestFormatSvg BaziChartRenderRequestFormat = "svg"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestFormat enum.
+func (e BaziChartRenderRequestFormat) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestFormatPng:
+		return true
+	case BaziChartRenderRequestFormatSvg:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestLang.
+const (
+	BaziChartRenderRequestLangEn     BaziChartRenderRequestLang = "en"
+	BaziChartRenderRequestLangZhHans BaziChartRenderRequestLang = "zh-Hans"
+	BaziChartRenderRequestLangZhHant BaziChartRenderRequestLang = "zh-Hant"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestLang enum.
+func (e BaziChartRenderRequestLang) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestLangEn:
+		return true
+	case BaziChartRenderRequestLangZhHans:
+		return true
+	case BaziChartRenderRequestLangZhHant:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestLayout.
+const (
+	Desktop BaziChartRenderRequestLayout = "desktop"
+	Mobile  BaziChartRenderRequestLayout = "mobile"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestLayout enum.
+func (e BaziChartRenderRequestLayout) Valid() bool {
+	switch e {
+	case Desktop:
+		return true
+	case Mobile:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestSex.
+const (
+	BaziChartRenderRequestSexF BaziChartRenderRequestSex = "F"
+	BaziChartRenderRequestSexM BaziChartRenderRequestSex = "M"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestSex enum.
+func (e BaziChartRenderRequestSex) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestSexF:
+		return true
+	case BaziChartRenderRequestSexM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestTheme.
+const (
+	BaziChartRenderRequestThemeDark  BaziChartRenderRequestTheme = "dark"
+	BaziChartRenderRequestThemeLight BaziChartRenderRequestTheme = "light"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestTheme enum.
+func (e BaziChartRenderRequestTheme) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestThemeDark:
+		return true
+	case BaziChartRenderRequestThemeLight:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestTimeStandard.
+const (
+	BaziChartRenderRequestTimeStandardCivil             BaziChartRenderRequestTimeStandard = "civil"
+	BaziChartRenderRequestTimeStandardTrueSolar         BaziChartRenderRequestTimeStandard = "true_solar"
+	BaziChartRenderRequestTimeStandardTrueSolarAbsolute BaziChartRenderRequestTimeStandard = "true_solar_absolute"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestTimeStandard enum.
+func (e BaziChartRenderRequestTimeStandard) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestTimeStandardCivil:
+		return true
+	case BaziChartRenderRequestTimeStandardTrueSolar:
+		return true
+	case BaziChartRenderRequestTimeStandardTrueSolarAbsolute:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BaziChartRenderRequestView.
+const (
+	BaziChartRenderRequestViewFull    BaziChartRenderRequestView = "full"
+	BaziChartRenderRequestViewLuck    BaziChartRenderRequestView = "luck"
+	BaziChartRenderRequestViewPillars BaziChartRenderRequestView = "pillars"
+)
+
+// Valid indicates whether the value is a known member of the BaziChartRenderRequestView enum.
+func (e BaziChartRenderRequestView) Valid() bool {
+	switch e {
+	case BaziChartRenderRequestViewFull:
+		return true
+	case BaziChartRenderRequestViewLuck:
+		return true
+	case BaziChartRenderRequestViewPillars:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BaziFlowRequestMode.
 const (
 	BaziFlowRequestModeDebug    BaziFlowRequestMode = "debug"
@@ -698,16 +869,16 @@ func (e BaziLifespanRequestTimeStandard) Valid() bool {
 
 // Defines values for BaziRequestCalendar.
 const (
-	Gregorian BaziRequestCalendar = "gregorian"
-	Julian    BaziRequestCalendar = "julian"
+	BaziRequestCalendarGregorian BaziRequestCalendar = "gregorian"
+	BaziRequestCalendarJulian    BaziRequestCalendar = "julian"
 )
 
 // Valid indicates whether the value is a known member of the BaziRequestCalendar enum.
 func (e BaziRequestCalendar) Valid() bool {
 	switch e {
-	case Gregorian:
+	case BaziRequestCalendarGregorian:
 		return true
-	case Julian:
+	case BaziRequestCalendarJulian:
 		return true
 	default:
 		return false
@@ -10883,6 +11054,7 @@ type BaseChartRequestV2 struct {
 
 // BaziChartAstroDebug defines model for BaziChartAstroDebug.
 type BaziChartAstroDebug struct {
+	BirthInstantUtc                     string                 `json:"birth_instant_utc"`
 	EffectiveSolarTimeAbsolute          string                 `json:"effective_solar_time_absolute"`
 	EffectiveSolarTimeAbsoluteReference string                 `json:"effective_solar_time_absolute_reference"`
 	EffectiveSolarTimeLocal             string                 `json:"effective_solar_time_local"`
@@ -10891,7 +11063,9 @@ type BaziChartAstroDebug struct {
 	InputGregorianEquivalent            string                 `json:"input_gregorian_equivalent"`
 	InputLocalTime                      string                 `json:"input_local_time"`
 	ResolvedTimezone                    string                 `json:"resolved_timezone"`
+	SolarTermReferenceTime              string                 `json:"solar_term_reference_time"`
 	SolarTerms                          map[string]string      `json:"solar_terms"`
+	SolarTermsTimezone                  string                 `json:"solar_terms_timezone"`
 	TimeStandard                        string                 `json:"time_standard"`
 	AdditionalProperties                map[string]interface{} `json:"-"`
 }
@@ -11025,6 +11199,8 @@ type BaziChartInteractionTransformEvidence struct {
 type BaziChartLuckCycle struct {
 	IsForward            bool                       `json:"is_forward"`
 	Pillars              []BaziChartLuckCyclePillar `json:"pillars"`
+	StartAgeDays         *int                       `json:"start_age_days,omitempty"`
+	StartAgeMonths       *int                       `json:"start_age_months,omitempty"`
 	StartAgeYears        int                        `json:"start_age_years"`
 	AdditionalProperties map[string]interface{}     `json:"-"`
 }
@@ -11124,6 +11300,78 @@ type BaziChartProfessionalProfessionalDebug struct {
 	YongShenRationale    []string               `json:"yong_shen_rationale"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
+
+// BaziChartRenderRequest defines model for BaziChartRenderRequest.
+type BaziChartRenderRequest struct {
+	Calendar *BaziChartRenderRequestCalendar `json:"calendar,omitempty"`
+	City     *string                         `json:"city,omitempty"`
+
+	// Color Colour stems and branches by element. Off by default (monochrome).
+	Color *bool `json:"color,omitempty"`
+
+	// ColumnOrder rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+	ColumnOrder *BaziChartRenderRequestColumnOrder `json:"column_order,omitempty"`
+	Day         int                                `json:"day"`
+
+	// Format Rendered output format.
+	Format *BaziChartRenderRequestFormat `json:"format,omitempty"`
+
+	// Hour Birth hour. Omit it when the birth time is unknown: the hour pillar is then left blank instead of being calculated from an assumed time.
+	Hour *int `json:"hour,omitempty"`
+
+	// Lang Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+	Lang *BaziChartRenderRequestLang `json:"lang,omitempty"`
+	Lat  *float64                    `json:"lat,omitempty"`
+
+	// Layout mobile is a narrower table with larger text, made for phone screens.
+	Layout *BaziChartRenderRequestLayout `json:"layout,omitempty"`
+	Lng    *float64                      `json:"lng,omitempty"`
+
+	// Minute Birth minute. Requires hour; defaults to 0.
+	Minute *int `json:"minute,omitempty"`
+	Month  int  `json:"month"`
+
+	// PngQualityScale Raster scale used only when format is png.
+	PngQualityScale *float64                            `json:"png_quality_scale,omitempty"`
+	Sex             *BaziChartRenderRequestSex          `json:"sex,omitempty"`
+	Theme           *BaziChartRenderRequestTheme        `json:"theme,omitempty"`
+	TimeStandard    *BaziChartRenderRequestTimeStandard `json:"time_standard,omitempty"`
+	TzStr           *string                             `json:"tz_str,omitempty"`
+
+	// View Render the whole chart, only the four pillars, or only the luck pillars.
+	View *BaziChartRenderRequestView `json:"view,omitempty"`
+
+	// Width Image width in pixels: 960 for desktop and 390 for mobile by default. The height follows.
+	Width *int `json:"width,omitempty"`
+	Year  int  `json:"year"`
+}
+
+// BaziChartRenderRequestCalendar defines model for BaziChartRenderRequest.Calendar.
+type BaziChartRenderRequestCalendar string
+
+// BaziChartRenderRequestColumnOrder rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+type BaziChartRenderRequestColumnOrder string
+
+// BaziChartRenderRequestFormat Rendered output format.
+type BaziChartRenderRequestFormat string
+
+// BaziChartRenderRequestLang Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+type BaziChartRenderRequestLang string
+
+// BaziChartRenderRequestLayout mobile is a narrower table with larger text, made for phone screens.
+type BaziChartRenderRequestLayout string
+
+// BaziChartRenderRequestSex defines model for BaziChartRenderRequest.Sex.
+type BaziChartRenderRequestSex string
+
+// BaziChartRenderRequestTheme defines model for BaziChartRenderRequest.Theme.
+type BaziChartRenderRequestTheme string
+
+// BaziChartRenderRequestTimeStandard defines model for BaziChartRenderRequest.TimeStandard.
+type BaziChartRenderRequestTimeStandard string
+
+// BaziChartRenderRequestView Render the whole chart, only the four pillars, or only the luck pillars.
+type BaziChartRenderRequestView string
 
 // BaziChartResponse defines model for BaziChartResponse.
 type BaziChartResponse struct {
@@ -24820,6 +25068,9 @@ type V1AiGenerateJSONRequestBody = AtomicReportRequest
 // V1ChineseBaziJSONRequestBody defines body for V1ChineseBazi for application/json ContentType.
 type V1ChineseBaziJSONRequestBody = BaziRequest
 
+// V1ChineseBaziChartJSONRequestBody defines body for V1ChineseBaziChart for application/json ContentType.
+type V1ChineseBaziChartJSONRequestBody = BaziChartRenderRequest
+
 // V1ChineseBaziFlowJSONRequestBody defines body for V1ChineseBaziFlow for application/json ContentType.
 type V1ChineseBaziFlowJSONRequestBody = BaziFlowRequest
 
@@ -33610,6 +33861,14 @@ func (a *BaziChartAstroDebug) UnmarshalJSON(b []byte) error {
 		return err
 	}
 
+	if raw, found := object["birth_instant_utc"]; found {
+		err = json.Unmarshal(raw, &a.BirthInstantUtc)
+		if err != nil {
+			return fmt.Errorf("error reading 'birth_instant_utc': %w", err)
+		}
+		delete(object, "birth_instant_utc")
+	}
+
 	if raw, found := object["effective_solar_time_absolute"]; found {
 		err = json.Unmarshal(raw, &a.EffectiveSolarTimeAbsolute)
 		if err != nil {
@@ -33674,12 +33933,28 @@ func (a *BaziChartAstroDebug) UnmarshalJSON(b []byte) error {
 		delete(object, "resolved_timezone")
 	}
 
+	if raw, found := object["solar_term_reference_time"]; found {
+		err = json.Unmarshal(raw, &a.SolarTermReferenceTime)
+		if err != nil {
+			return fmt.Errorf("error reading 'solar_term_reference_time': %w", err)
+		}
+		delete(object, "solar_term_reference_time")
+	}
+
 	if raw, found := object["solar_terms"]; found {
 		err = json.Unmarshal(raw, &a.SolarTerms)
 		if err != nil {
 			return fmt.Errorf("error reading 'solar_terms': %w", err)
 		}
 		delete(object, "solar_terms")
+	}
+
+	if raw, found := object["solar_terms_timezone"]; found {
+		err = json.Unmarshal(raw, &a.SolarTermsTimezone)
+		if err != nil {
+			return fmt.Errorf("error reading 'solar_terms_timezone': %w", err)
+		}
+		delete(object, "solar_terms_timezone")
 	}
 
 	if raw, found := object["time_standard"]; found {
@@ -33708,6 +33983,11 @@ func (a *BaziChartAstroDebug) UnmarshalJSON(b []byte) error {
 func (a BaziChartAstroDebug) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
+
+	object["birth_instant_utc"], err = json.Marshal(a.BirthInstantUtc)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'birth_instant_utc': %w", err)
+	}
 
 	object["effective_solar_time_absolute"], err = json.Marshal(a.EffectiveSolarTimeAbsolute)
 	if err != nil {
@@ -33749,11 +34029,21 @@ func (a BaziChartAstroDebug) MarshalJSON() ([]byte, error) {
 		return nil, fmt.Errorf("error marshaling 'resolved_timezone': %w", err)
 	}
 
+	object["solar_term_reference_time"], err = json.Marshal(a.SolarTermReferenceTime)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'solar_term_reference_time': %w", err)
+	}
+
 	if a.SolarTerms != nil {
 		object["solar_terms"], err = json.Marshal(a.SolarTerms)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'solar_terms': %w", err)
 		}
+	}
+
+	object["solar_terms_timezone"], err = json.Marshal(a.SolarTermsTimezone)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'solar_terms_timezone': %w", err)
 	}
 
 	object["time_standard"], err = json.Marshal(a.TimeStandard)
@@ -35370,6 +35660,22 @@ func (a *BaziChartLuckCycle) UnmarshalJSON(b []byte) error {
 		delete(object, "pillars")
 	}
 
+	if raw, found := object["start_age_days"]; found {
+		err = json.Unmarshal(raw, &a.StartAgeDays)
+		if err != nil {
+			return fmt.Errorf("error reading 'start_age_days': %w", err)
+		}
+		delete(object, "start_age_days")
+	}
+
+	if raw, found := object["start_age_months"]; found {
+		err = json.Unmarshal(raw, &a.StartAgeMonths)
+		if err != nil {
+			return fmt.Errorf("error reading 'start_age_months': %w", err)
+		}
+		delete(object, "start_age_months")
+	}
+
 	if raw, found := object["start_age_years"]; found {
 		err = json.Unmarshal(raw, &a.StartAgeYears)
 		if err != nil {
@@ -35406,6 +35712,20 @@ func (a BaziChartLuckCycle) MarshalJSON() ([]byte, error) {
 		object["pillars"], err = json.Marshal(a.Pillars)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'pillars': %w", err)
+		}
+	}
+
+	if a.StartAgeDays != nil {
+		object["start_age_days"], err = json.Marshal(a.StartAgeDays)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'start_age_days': %w", err)
+		}
+	}
+
+	if a.StartAgeMonths != nil {
+		object["start_age_months"], err = json.Marshal(a.StartAgeMonths)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'start_age_months': %w", err)
 		}
 	}
 
@@ -75454,6 +75774,32 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/chinese/bazi (the `V1ChineseBazi` operationId).
 	V1ChineseBazi(ctx context.Context, body V1ChineseBaziJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// V1ChineseBaziChartWithBody Render BaZi Chart (SVG/PNG)
+	//
+	// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+	//
+	// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+	// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+	// depend on the hour stay blank too.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+	V1ChineseBaziChartWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// V1ChineseBaziChart Render BaZi Chart (SVG/PNG)
+	//
+	// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+	//
+	// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+	// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+	// depend on the hour stay blank too.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+	V1ChineseBaziChart(ctx context.Context, body V1ChineseBaziChartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// V1ChineseBaziDictionary Get Bazi Interaction & Star Dictionary
 	//
 	// Get the full mapping of Integer IDs to Interaction/Star definitions.
@@ -77968,6 +78314,52 @@ func (c *Client) V1ChineseBaziWithBody(ctx context.Context, contentType string, 
 // Corresponds with POST /api/v1/chinese/bazi (the `V1ChineseBazi` operationId).
 func (c *Client) V1ChineseBazi(ctx context.Context, body V1ChineseBaziJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewV1ChineseBaziRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// V1ChineseBaziChartWithBody Render BaZi Chart (SVG/PNG)
+//
+// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+//
+// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+// depend on the hour stay blank too.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+func (c *Client) V1ChineseBaziChartWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV1ChineseBaziChartRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// V1ChineseBaziChart Render BaZi Chart (SVG/PNG)
+//
+// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+//
+// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+// depend on the hour stay blank too.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+func (c *Client) V1ChineseBaziChart(ctx context.Context, body V1ChineseBaziChartJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV1ChineseBaziChartRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -83107,6 +83499,46 @@ func NewV1ChineseBaziRequestWithBody(server string, contentType string, body io.
 	}
 
 	operationPath := fmt.Sprintf("/api/v1/chinese/bazi")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewV1ChineseBaziChartRequest calls the generic V1ChineseBaziChart builder with application/json body
+func NewV1ChineseBaziChartRequest(server string, body V1ChineseBaziChartJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewV1ChineseBaziChartRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewV1ChineseBaziChartRequestWithBody constructs an http.Request for the V1ChineseBaziChart method, with any body, and a specified content type
+func NewV1ChineseBaziChartRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/chinese/bazi/chart")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -91102,6 +91534,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/chinese/bazi (the `V1ChineseBazi` operationId).
 	V1ChineseBaziWithResponse(ctx context.Context, body V1ChineseBaziJSONRequestBody, reqEditors ...RequestEditorFn) (*V1ChineseBaziResponse, error)
 
+	// V1ChineseBaziChartWithBodyWithResponse Render BaZi Chart (SVG/PNG)
+	//
+	// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+	//
+	// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+	// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+	// depend on the hour stay blank too.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+	V1ChineseBaziChartWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V1ChineseBaziChartResponse, error)
+
+	// V1ChineseBaziChartWithResponse Render BaZi Chart (SVG/PNG)
+	//
+	// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+	//
+	// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+	// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+	// depend on the hour stay blank too.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+	V1ChineseBaziChartWithResponse(ctx context.Context, body V1ChineseBaziChartJSONRequestBody, reqEditors ...RequestEditorFn) (*V1ChineseBaziChartResponse, error)
+
 	// V1ChineseBaziDictionaryWithResponse Get Bazi Interaction & Star Dictionary
 	//
 	// Get the full mapping of Integer IDs to Interaction/Star definitions.
@@ -93778,6 +94236,103 @@ func (r V1ChineseBaziResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r V1ChineseBaziResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type V1ChineseBaziChartResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *UnprocessableEntity
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalServerError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ServiceUnavailable
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON422() *UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON500() *InternalServerError {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r V1ChineseBaziChartResponse) GetJSON503() *ServiceUnavailable {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r V1ChineseBaziChartResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r V1ChineseBaziChartResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r V1ChineseBaziChartResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r V1ChineseBaziChartResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -108556,6 +109111,44 @@ func (c *ClientWithResponses) V1ChineseBaziWithResponse(ctx context.Context, bod
 	return ParseV1ChineseBaziResponse(rsp)
 }
 
+// V1ChineseBaziChartWithBodyWithResponse Render BaZi Chart (SVG/PNG)
+//
+// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+//
+// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+// depend on the hour stay blank too.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+func (c *ClientWithResponses) V1ChineseBaziChartWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V1ChineseBaziChartResponse, error) {
+	rsp, err := c.V1ChineseBaziChartWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV1ChineseBaziChartResponse(rsp)
+}
+
+// V1ChineseBaziChartWithResponse Render BaZi Chart (SVG/PNG)
+//
+// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+//
+// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+// depend on the hour stay blank too.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/chinese/bazi/chart (the `V1ChineseBaziChart` operationId).
+func (c *ClientWithResponses) V1ChineseBaziChartWithResponse(ctx context.Context, body V1ChineseBaziChartJSONRequestBody, reqEditors ...RequestEditorFn) (*V1ChineseBaziChartResponse, error) {
+	rsp, err := c.V1ChineseBaziChart(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseV1ChineseBaziChartResponse(rsp)
+}
+
 // V1ChineseBaziDictionaryWithResponse Get Bazi Interaction & Star Dictionary
 //
 // Get the full mapping of Integer IDs to Interaction/Star definitions.
@@ -112776,6 +113369,91 @@ func ParseV1ChineseBaziResponse(rsp *http.Response) (*V1ChineseBaziResponse, err
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceUnavailable
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseV1ChineseBaziChartResponse parses an HTTP response from a V1ChineseBaziChartWithResponse call
+func ParseV1ChineseBaziChartResponse(rsp *http.Response) (*V1ChineseBaziChartResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &V1ChineseBaziChartResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest UnprocessableEntity
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case rsp.StatusCode == 501:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest ServiceUnavailable

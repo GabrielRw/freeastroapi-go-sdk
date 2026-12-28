@@ -118,6 +118,25 @@ func (s *ChineseService) Bazi(ctx context.Context, body api.BaziRequest, opts ..
 	return decoded(resp.JSON200, resp.HTTPResponse, resp.Body)
 }
 
+// BaziChart calls POST /api/v1/chinese/bazi/chart (operation v1_chinese_bazi_chart).
+//
+// Render BaZi Chart (SVG/PNG).
+//
+// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+//
+// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+// depend on the hour stay blank too.
+//
+// The response body is returned as Content (image/png, image/svg+xml).
+func (s *ChineseService) BaziChart(ctx context.Context, body api.BaziChartRenderRequest, opts ...RequestOption) (*Content, error) {
+	resp, err := s.core.api.V1ChineseBaziChartWithResponse(s.core.call(ctx, "v1_chinese_bazi_chart", "image/png, image/svg+xml", opts), body)
+	if err != nil {
+		return nil, err
+	}
+	return newContent(resp.HTTPResponse, resp.Body), nil
+}
+
 // BaziDictionary calls GET /api/v1/chinese/bazi/dictionary (operation v1_chinese_bazi_dictionary).
 //
 // Get Bazi Interaction & Star Dictionary.
