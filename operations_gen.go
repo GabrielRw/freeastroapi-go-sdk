@@ -2,11 +2,12 @@
 
 package freeastro
 
-// operations lists the 144 operations of the vendored OpenAPI document.
+// operations lists the 145 operations of the vendored OpenAPI document.
 var operations = []OperationInfo{
 	{OperationID: "simple_natal", Method: "POST", Path: "/natal", Accessor: []string{"Natal", "Simple"}, Deprecated: false},
 	{OperationID: "v1_ai_generate", Method: "POST", Path: "/api/v1/ai/generate", Accessor: []string{"AI", "Generate"}, Deprecated: false},
 	{OperationID: "v1_chinese_bazi", Method: "POST", Path: "/api/v1/chinese/bazi", Accessor: []string{"Chinese", "Bazi"}, Deprecated: false},
+	{OperationID: "v1_chinese_bazi_chart", Method: "POST", Path: "/api/v1/chinese/bazi/chart", Accessor: []string{"Chinese", "BaziChart"}, Deprecated: false},
 	{OperationID: "v1_chinese_bazi_dictionary", Method: "GET", Path: "/api/v1/chinese/bazi/dictionary", Accessor: []string{"Chinese", "BaziDictionary"}, Deprecated: false},
 	{OperationID: "v1_chinese_bazi_flow", Method: "POST", Path: "/api/v1/chinese/bazi/flow", Accessor: []string{"Chinese", "BaziFlow"}, Deprecated: false},
 	{OperationID: "v1_chinese_bazi_health", Method: "POST", Path: "/api/v1/chinese/bazi/health", Accessor: []string{"Chinese", "BaziHealth"}, Deprecated: false},
